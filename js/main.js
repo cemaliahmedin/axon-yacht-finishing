@@ -45,8 +45,12 @@ const onS=()=>{tb.classList.toggle('show',scrollY>700);tk=false};
 addEventListener('scroll',()=>{if(!tk){tk=true;requestAnimationFrame(onS)}},{passive:true});onS();
 tb.addEventListener('click',()=>{scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});$('top').focus?.({preventScroll:true})});
 
-const sent=$('sent');
-$('f').addEventListener('submit',e=>{
+// Form delivery: Web3Forms (works on GitHub Pages and any hosting).
+// Paste the access key emailed by web3forms.com to info@axonyachtfinishing.com here:
+const FORM_KEY='';
+const sent=$('sent'),f=$('f'),btn=f.querySelector('button[type=submit]');
+const say=(t,ok)=>{sent.style.display='block';sent.className=ok?'ok':'bad';sent.textContent=t};
+f.addEventListener('submit',async e=>{
  e.preventDefault();
  const v=id=>$(id).value.trim();
  let bad=null;
@@ -54,8 +58,21 @@ $('f').addEventListener('submit',e=>{
   const ok=id==='f-mail'?/^\S+@\S+\.\S+$/.test(v(id)):!!v(id);
   el.setAttribute('aria-invalid',!ok);er.textContent=ok?'':er.dataset.msg;if(!ok&&!bad)bad=el}
  if(bad){bad.focus();sent.style.display='none';return}
+ if($('f-hp').value)return;
  const body=`Name: ${v('f-name')}\nCompany: ${v('f-co')}\nEmail: ${v('f-mail')}\nProject type: ${v('f-type')}\nYacht length: ${v('f-len')} m\nLocation: ${v('f-loc')}\n\n${v('f-msg')}`;
- location.href='mailto:info@axonyachtfinishing.com?subject='+encodeURIComponent('Project enquiry – '+v('f-type'))+'&body='+encodeURIComponent(body);
- sent.style.display='block';sent.textContent='Your email app should open with the enquiry filled in. If it does not, write to info@axonyachtfinishing.com.';
+ const subject='Project enquiry – '+v('f-type')+' – '+v('f-name');
+ if(!FORM_KEY){
+  location.href='mailto:info@axonyachtfinishing.com?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(body);
+  say('Your email app should open with the enquiry filled in. If it does not, write to info@axonyachtfinishing.com.',true);return}
+ const label=btn.textContent;btn.disabled=true;btn.textContent='Sending…';sent.style.display='none';
+ try{
+  const r=await fetch('https://api.web3forms.com/submit',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},
+   body:JSON.stringify({access_key:FORM_KEY,subject,from_name:'AXON website',replyto:v('f-mail'),name:v('f-name'),email:v('f-mail'),company:v('f-co'),project_type:v('f-type'),yacht_length_m:v('f-len'),location:v('f-loc'),message:v('f-msg')})});
+  const j=await r.json().catch(()=>({}));
+  if(!r.ok||j.success===false)throw new Error(j.message||r.status);
+  f.reset();say('Thank you. Your enquiry has been sent and we will get back to you shortly.',true);
+ }catch(err){
+  say('Sorry, the message could not be sent. Please try again or email info@axonyachtfinishing.com.',false);
+ }finally{btn.disabled=false;btn.textContent=label}
 });
 }
