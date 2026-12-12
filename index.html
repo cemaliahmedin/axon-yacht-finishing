@@ -7,7 +7,7 @@
 <meta name="claude:search" content="Company website for a Greece-based yacht painting and finishing subcontractor. Visitors read about its services, team-supply business model and international mobilisation, then send a project enquiry. Clean white and navy design with teal accents and the company's yacht logo, like a premium marine contractor landing page.">
 <meta name="description" content="AXON Yacht Finishing supplies experienced yacht painting and finishing professionals and complete teams for new-build, refit and maintenance projects across Europe and Asia.">
 <link rel="icon" href="logo.png">
-<meta name="theme-color" content="#0d1b2e">
+<meta name="theme-color" content="#ffffff">
 <meta property="og:type" content="website">
 <meta property="og:title" content="AXON Yacht Finishing">
 <meta property="og:description" content="Yacht painting and finishing teams for shipyards, yacht builders and refit contractors across Europe and Asia.">
@@ -24,7 +24,7 @@
 --bg:#ffffff;--alt:#f3f6f8;--ink:#0d1b2e;--soft:#4f5d6c;--line:#e1e6eb}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;scroll-padding-top:90px}
-body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.7 Montserrat,"Segoe UI",Helvetica,Arial,sans-serif;overflow-x:clip}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.7 Montserrat,"Montserrat Fallback","Segoe UI",Helvetica,Arial,sans-serif;overflow-x:clip}
 img{max-width:100%;height:auto;display:block}
 a{color:inherit}
 a,button,select{cursor:pointer}
@@ -37,11 +37,11 @@ p{margin:0 0 1em}
 .lead{font-size:clamp(17px,1.4vw,19px);color:var(--soft);max-width:62ch}
 .kick{display:flex;align-items:center;gap:12px;color:var(--tealink);font-weight:600;font-size:15px;margin-bottom:14px}
 .kick::before{content:"";width:48px;height:3px;flex:none;background:linear-gradient(90deg,rgba(142,152,163,0),#8e98a3);clip-path:polygon(0 45%,100% 0,100% 100%,0 55%)}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:.6em;min-height:50px;padding:0 28px;border-radius:6px;background:var(--tealink);color:#fff;text-decoration:none;border:0;font:inherit;font-weight:600;font-size:15.5px;transition:background .25s,transform .25s,box-shadow .25s}
-.btn:hover{background:var(--teal-d);box-shadow:0 10px 24px -12px rgba(10,116,121,.8)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.6em;min-height:50px;padding:0 28px;border-radius:6px;background:var(--tealink);color:#fff;text-decoration:none;border:0;font:inherit;font-weight:600;font-size:15.5px;transition:background .15s,transform .12s cubic-bezier(.2,.8,.2,1),box-shadow .2s}
+
 .btn:active{transform:scale(.98)}
 .btn.line{background:transparent;color:var(--navy);box-shadow:inset 0 0 0 1.5px var(--navy)}
-.btn.line:hover{background:var(--navy);color:#fff}
+
 .btn svg{width:18px;height:18px}
 :focus-visible{outline:3px solid var(--teal);outline-offset:3px}
 
@@ -52,12 +52,12 @@ header .wrap{display:flex;align-items:center;justify-content:space-between;gap:2
 nav ul{display:flex;gap:32px;list-style:none;margin:0;padding:0}
 nav a{text-decoration:none;color:var(--navy);font-weight:500;font-size:15px;padding:10px 0;position:relative}
 nav a::after{content:"";position:absolute;left:0;right:100%;bottom:2px;height:2px;background:var(--teal);transition:right .25s}
-nav a:hover::after{right:0}
-#menu{display:none;background:none;border:0;color:var(--navy);width:44px;height:44px}
+
+#menu{display:none;background:none;border:0;color:var(--navy);width:44px;height:44px;position:relative}#menu i{position:absolute;left:10px;right:10px;height:2px;border-radius:2px;background:currentColor;transition:transform .2s cubic-bezier(.2,.8,.2,1),opacity .15s}#menu i:nth-child(1){top:15px}#menu i:nth-child(2){top:21px}#menu i:nth-child(3){top:27px}#menu[aria-expanded=true] i:nth-child(1){transform:translateY(6px) rotate(45deg)}#menu[aria-expanded=true] i:nth-child(2){opacity:0}#menu[aria-expanded=true] i:nth-child(3){transform:translateY(-6px) rotate(-45deg)}
 @media(max-width:960px){
  #menu{display:block}
- nav{position:absolute;top:84px;left:0;right:0;background:#fff;border-bottom:1px solid var(--line);display:none;padding:6px max(5vw,16px) 18px}
- nav.open{display:block}
+ nav{position:absolute;top:84px;left:0;right:0;background:#fff;border-bottom:1px solid var(--line);padding:6px max(5vw,16px) 18px;box-shadow:0 18px 30px -24px rgba(13,27,46,.4);opacity:0;visibility:hidden;transform:translateY(-8px);transition:opacity .2s ease-out,transform .2s cubic-bezier(.2,.8,.2,1),visibility 0s .2s}
+ nav.open{opacity:1;visibility:visible;transform:none;transition:opacity .2s ease-out,transform .2s cubic-bezier(.2,.8,.2,1),visibility 0s}
  nav ul{flex-direction:column;gap:0}
  nav a{display:block;padding:13px 0;border-bottom:1px solid var(--line)}
  nav a::after{display:none}
@@ -105,7 +105,7 @@ nav a:hover::after{right:0}
 .head .lead{margin:0;max-width:46ch}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr));gap:22px;margin-top:48px}
 .svc{background:#fff;border-radius:12px;padding:34px 30px;border:1px solid var(--line);transition:border-color .25s,box-shadow .25s,transform .25s}
-.svc:hover{border-color:var(--teal);box-shadow:0 18px 40px -22px rgba(13,27,46,.35);transform:translateY(-3px)}
+
 .svc .ic{width:56px;height:56px;border-radius:12px;background:rgba(19,158,163,.1);display:grid;place-items:center;margin-bottom:22px}
 .svc svg{width:28px;height:28px;color:var(--teal)}
 .svc p{color:var(--soft);margin:0;font-size:15.5px}
@@ -162,25 +162,33 @@ footer{background:var(--navy);color:#9fadbb;font-size:14.5px}
 @media(max-width:900px){.fcols{grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr))}}
 .fcols img{width:220px;margin-bottom:18px}
 .fcols h4{color:#fff;font-weight:600;font-size:15.5px;margin:6px 0 14px}
-.fcols a,.fcols span{display:block;text-decoration:none;padding:4px 0}
-.fcols a:hover{color:#fff}
+.fcols a,.fcols span{display:block;text-decoration:none;padding:4px 0}.fcols a{display:flex;align-items:center;min-height:44px;padding:0}.fbot span{min-height:24px}
+
 .fbot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;padding:22px max(5vw,16px);border-top:1px solid #1d3250}
 .hero .txt>*{animation:rise .5s cubic-bezier(.2,.7,.2,1) both}.hero .txt>*:nth-child(2){animation-delay:.08s}.hero .txt>*:nth-child(3){animation-delay:.16s}.hero .txt>*:nth-child(4){animation-delay:.24s}
 @keyframes rise{from{opacity:.001;transform:translateY(8px)}}
 .wv{animation:drift 10s ease-in-out infinite alternate}
 @keyframes drift{to{transform:translateX(-30px)}}
 .draw{display:block;width:min(92%,520px);height:auto;margin:0 auto 28px;overflow:visible}
-.ln{fill:none;stroke:#e9eef3;stroke-width:1;stroke-dasharray:1;stroke-dashoffset:1;stroke-linejoin:round;animation:ln 2.6s cubic-bezier(.6,.1,.3,1) .2s forwards,fade 1s ease 2.9s forwards}
-.ln.t{stroke:#6fd6da;animation:ln 2s cubic-bezier(.6,.1,.3,1) .9s forwards,fade 1s ease 2.9s forwards}
-.fw,.ft{opacity:0;animation:show 1.2s ease 2.3s forwards}
-.fw{fill:#f2f5f8}.ft{fill:#139ea3;transform-box:fill-box;animation:show 1.2s ease 2.5s forwards,sway 5s ease-in-out 3.8s infinite alternate}
+.ln{fill:none;stroke:#e9eef3;stroke-width:1;stroke-dasharray:1;stroke-dashoffset:1;stroke-linejoin:round;animation:ln 1.3s cubic-bezier(.6,.1,.3,1) .1s forwards,fade .6s ease 1.5s forwards}
+.ln.t{stroke:#6fd6da;animation:ln 1s cubic-bezier(.6,.1,.3,1) .4s forwards,fade .6s ease 1.5s forwards}
+.fw,.ft{opacity:0;animation:show .7s ease 1.1s forwards}
+.fw{fill:#f2f5f8}.ft{fill:#139ea3;transform-box:fill-box;animation:show .7s ease 1.2s forwards,sway 5s ease-in-out 2.2s infinite alternate}
 @keyframes ln{to{stroke-dashoffset:0}}
 @keyframes fade{to{stroke-opacity:0}}
 @keyframes show{to{opacity:1}}
 @keyframes sway{from{transform:translateX(0)}to{transform:translateX(-8px)}}
-.hero .big{opacity:0;animation:show .8s ease 2.6s forwards}
+.hero .big{opacity:0;animation:show .6s ease 1.2s forwards}
 @media(prefers-reduced-motion:reduce){.ln{display:none}.fw,.ft,.hero .big{animation:none;opacity:1}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.hero .txt>*,.wv{animation:none!important}.svc,.btn{transition:none}}
+@media(hover:hover) and (pointer:fine){.btn:hover{background:var(--teal-d);box-shadow:0 10px 24px -12px rgba(10,116,121,.8)}.btn.line:hover{background:var(--navy);color:#fff}nav a:hover::after{right:0}.svc:hover{border-color:var(--teal);box-shadow:0 18px 40px -22px rgba(13,27,46,.35);transform:translateY(-3px)}.fcols a:hover{color:#fff}}
+html{-webkit-tap-highlight-color:transparent;-webkit-text-size-adjust:100%}
+a,button,select,input[type=submit]{touch-action:manipulation}
+.btn,#menu{user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+.btn:active{transform:scale(.97);background:var(--teal-d)}.btn.line:active{background:var(--navy);color:#fff}
+.svc:active{transform:scale(.99)}
+@font-face{font-family:"Montserrat Fallback";src:local("Arial"),local("Helvetica"),local("Arimo");size-adjust:112.83%;ascent-override:85.79%;descent-override:22.25%;line-gap-override:0%}
+@media(max-width:960px){header,.badge{backdrop-filter:none;-webkit-backdrop-filter:none}header{background:#fff}.badge{background:#14283f}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.hero .txt>*,.wv{animation:none!important}nav,#menu i{transition:none!important}.svc,.btn{transition:none}}
 </style>
 </head>
 <body>
@@ -198,7 +206,7 @@ footer{background:var(--navy);color:#9fadbb;font-size:14.5px}
    </ul>
   </nav>
   <a class="btn cta" href="#contact">Discuss your project</a>
-  <button id="menu" aria-label="Open menu" aria-expanded="false" aria-controls="nav"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
+  <button id="menu" aria-label="Menu" aria-expanded="false" aria-controls="nav"><i></i><i></i><i></i></button>
  </div>
 </header>
 
@@ -381,6 +389,7 @@ $('why').innerHTML=why.map(t=>`<div>${svg('check',1.4)}<p>${t}</p></div>`).join(
 
 const nav=$('nav'),menu=$('menu');
 menu.addEventListener('click',()=>{const o=nav.classList.toggle('open');menu.setAttribute('aria-expanded',o)});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&nav.classList.contains('open')){nav.classList.remove('open');menu.setAttribute('aria-expanded',false);menu.focus()}});
 nav.addEventListener('click',e=>{if(e.target.tagName==='A'){nav.classList.remove('open');menu.setAttribute('aria-expanded',false)}});
 $('yr').textContent=new Date().getFullYear();
 
