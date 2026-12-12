@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AXON Yacht Finishing</title>
+<meta name="claude:search" content="Company website for a Greece-based yacht painting and finishing subcontractor. Visitors read about its services, team-supply business model and international mobilisation, then send a project enquiry. Clean white and navy design with teal accents and the company's yacht logo, like a premium marine contractor landing page.">
+<meta name="description" content="AXON Yacht Finishing supplies experienced yacht painting and finishing professionals and complete teams for new-build, refit and maintenance projects across Europe and Asia.">
+<link rel="icon" href="logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;
+--navy:#0d1b2e;--navy2:#132a45;--teal:#139ea3;--tealink:#0a7479;--teal-d:#085e62;--grey:#8e98a3;
+--bg:#ffffff;--alt:#f3f6f8;--ink:#0d1b2e;--soft:#4f5d6c;--line:#e1e6eb}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:90px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.7 Montserrat,"Segoe UI",Helvetica,Arial,sans-serif;overflow-x:clip}
+img{max-width:100%;height:auto;display:block}
+a{color:inherit}
+a,button,select{cursor:pointer}
+h1,h2,h3{line-height:1.12;margin:0 0 .5em;font-weight:600;letter-spacing:-.01em}
+h2{font-size:clamp(30px,3.6vw,44px)}
+h3{font-size:19px;line-height:1.3}
+p{margin:0 0 1em}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding-block:clamp(64px,8vw,116px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.lead{font-size:clamp(17px,1.4vw,19px);color:var(--soft);max-width:62ch}
+.kick{display:flex;align-items:center;gap:12px;color:var(--tealink);font-weight:600;font-size:15px;margin-bottom:14px}
+.kick::before{content:"";width:48px;height:3px;flex:none;background:linear-gradient(90deg,rgba(142,152,163,0),#8e98a3);clip-path:polygon(0 45%,100% 0,100% 100%,0 55%)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.6em;min-height:50px;padding:0 28px;border-radius:6px;background:var(--tealink);color:#fff;text-decoration:none;border:0;font:inherit;font-weight:600;font-size:15.5px;transition:background .25s,transform .25s,box-shadow .25s}
+.btn:hover{background:var(--teal-d);box-shadow:0 10px 24px -12px rgba(10,116,121,.8)}
+.btn:active{transform:scale(.98)}
+.btn.line{background:transparent;color:var(--navy);box-shadow:inset 0 0 0 1.5px var(--navy)}
+.btn.line:hover{background:var(--navy);color:#fff}
+.btn svg{width:18px;height:18px}
+:focus-visible{outline:3px solid var(--teal);outline-offset:3px}
+
+/* header */
+header{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.92);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;gap:24px;min-height:84px;padding-inline:max(5vw,16px);max-width:none}
+.brand img{height:64px;width:auto}
+nav ul{display:flex;gap:32px;list-style:none;margin:0;padding:0}
+nav a{text-decoration:none;color:var(--navy);font-weight:500;font-size:15px;padding:10px 0;position:relative}
+nav a::after{content:"";position:absolute;left:0;right:100%;bottom:2px;height:2px;background:var(--teal);transition:right .25s}
+nav a:hover::after{right:0}
+#menu{display:none;background:none;border:0;color:var(--navy);width:44px;height:44px}
+@media(max-width:960px){
+ #menu{display:block}
+ nav{position:absolute;top:84px;left:0;right:0;background:#fff;border-bottom:1px solid var(--line);display:none;padding:6px max(5vw,16px) 18px}
+ nav.open{display:block}
+ nav ul{flex-direction:column;gap:0}
+ nav a{display:block;padding:13px 0;border-bottom:1px solid var(--line)}
+ nav a::after{display:none}
+ header .cta{display:none}
+ .brand img{height:50px}
+}
+
+/* hero */
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);min-height:min(82vh,720px)}
+.hero .txt{display:flex;flex-direction:column;justify-content:center;padding:clamp(48px,7vw,96px) clamp(24px,5vw,72px) clamp(48px,7vw,96px) max(5vw,16px)}
+.hero h1{font-size:clamp(40px,5vw,64px);font-weight:600;line-height:1.05;margin-bottom:.4em}
+.hero p{font-size:clamp(17px,1.5vw,20px);color:var(--soft);max-width:36ch}
+.acts{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}
+.ticks{display:flex;flex-wrap:wrap;gap:8px 22px;margin-top:38px;font-size:14.5px;color:var(--soft);font-weight:500}
+.ticks span{display:flex;align-items:center;gap:8px}
+.ticks svg{width:18px;height:18px;color:var(--teal)}
+.panel{position:relative;background:radial-gradient(120% 90% at 70% 20%,#1d3b5c 0%,#0d1b2e 60%,#08121f 100%);display:grid;place-items:center;overflow:hidden;padding:48px 32px}
+.panel>img{position:relative;width:min(84%,520px);filter:drop-shadow(0 18px 40px rgba(0,0,0,.35))}
+.panel svg.waves{position:absolute;inset:auto 0 0 0;width:100%;height:46%}
+.badge{position:absolute;left:28px;bottom:28px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);color:#fff;border-radius:10px;padding:14px 18px;display:flex;gap:14px;align-items:center}
+.badge b{font-size:34px;font-weight:600;color:#6fd6da;line-height:1}
+.badge span{font-size:13.5px;line-height:1.35;color:#d4dde6}
+@media(max-width:900px){.hero{grid-template-columns:1fr;min-height:0}.panel{min-height:380px}}
+
+/* strip */
+.strip{background:var(--navy2);color:#fff;padding-inline:max(5vw,16px);border-top:3px solid var(--teal);margin-top:clamp(40px,5vw,72px)}
+.strip .wrap{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr))}
+.strip div div{padding:34px clamp(16px,2.4vw,36px);border-left:1px solid #26476a}.strip div div:first-child{padding-left:0}
+.strip div div:first-child{border-left:0}
+@media(max-width:700px){.strip div div{border-left:0;border-top:1px solid #1f3552;padding:22px 0}.strip div div:first-child{border-top:0}}
+.strip b{display:block;font-size:clamp(22px,2.2vw,30px);font-weight:600;color:#6fd6da;line-height:1.15}
+.strip span{display:block;font-size:14.5px;line-height:1.5;color:#c6d1dc;margin-top:4px}
+
+/* about */
+.about{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:clamp(32px,6vw,90px);align-items:center}
+.quote{background:var(--alt);border-radius:12px;padding:clamp(28px,4vw,44px);border:1px solid var(--line)}
+.quote p{font-size:clamp(19px,1.7vw,22px);line-height:1.5;font-weight:500;color:var(--navy);margin:0 0 18px}
+.quote p.note{font-size:13.5px;line-height:1.5;font-weight:400;color:var(--soft);margin:0}
+.note{font-size:13.5px;color:var(--soft);margin:0}
+@media(max-width:900px){.about{grid-template-columns:1fr}}
+
+/* services */
+.alt{background:var(--alt)}
+.head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:20px 40px}
+.head .lead{margin:0;max-width:46ch}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr));gap:22px;margin-top:48px}
+.svc{background:#fff;border-radius:12px;padding:34px 30px;border:1px solid var(--line);transition:border-color .25s,box-shadow .25s,transform .25s}
+.svc:hover{border-color:var(--teal);box-shadow:0 18px 40px -22px rgba(13,27,46,.35);transform:translateY(-3px)}
+.svc .ic{width:56px;height:56px;border-radius:12px;background:rgba(19,158,163,.1);display:grid;place-items:center;margin-bottom:22px}
+.svc svg{width:28px;height:28px;color:var(--teal)}
+.svc p{color:var(--soft);margin:0;font-size:15.5px}
+
+/* model */
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr));gap:22px;margin-top:48px}
+.opt{border-radius:12px;padding:38px 34px;border:1px solid var(--line)}
+.opt.dark{background:var(--navy);color:#fff;border-color:var(--navy)}
+.opt.dark p,.opt.dark li{color:#c9d4de}
+.opt h3{font-size:22px}
+.opt p{color:var(--soft)}
+.opt ul{margin:0;padding:0;list-style:none}
+.opt li{padding:7px 0 7px 30px;position:relative;font-weight:500}
+.opt li svg{position:absolute;left:0;top:11px;width:18px;height:18px;color:var(--teal)}
+
+/* mobilisation */
+.mob{background:var(--navy);color:#fff}
+.mob .lead,.mob .note{color:#c2cdd8}
+.mob .kick{color:#6fd6da}.mob .kick::before{background:linear-gradient(90deg,rgba(200,208,216,0),#c8d0d8)}
+.mobg{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(32px,6vw,90px);align-items:start}
+.steps{list-style:none;padding:0;margin:0;display:grid;gap:14px}
+.steps li{display:grid;grid-template-columns:52px minmax(0,1fr);gap:18px;align-items:start;background:var(--navy2);border:1px solid #21405f;border-radius:12px;padding:22px}
+.steps i{font-style:normal;width:52px;height:52px;border-radius:10px;background:var(--teal);color:#fff;display:grid;place-items:center;font-weight:600;font-size:18px}
+.steps b{font-weight:600;display:block;font-size:17px}
+.steps span{color:#c2cdd8;font-size:15px}
+@media(max-width:900px){.mobg{grid-template-columns:1fr}}
+
+/* why */
+.why{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:0 48px;margin-top:40px}
+.why div{display:grid;grid-template-columns:44px minmax(0,1fr);gap:16px;align-items:center;padding:22px 0;border-bottom:1px solid var(--line)}
+.why svg{width:44px;height:44px;color:var(--teal)}
+.why p{margin:0;font-size:17px;font-weight:500}
+
+/* contact */
+.contact{background:var(--alt)}
+.cgrid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(32px,6vw,80px)}
+.info{display:grid;gap:16px;margin-top:30px}
+.info a,.info div{display:flex;gap:14px;align-items:center;text-decoration:none;font-weight:500}
+.info .ic{width:48px;height:48px;border-radius:10px;background:#fff;border:1px solid var(--line);display:grid;place-items:center;flex:none}
+.info svg{width:22px;height:22px;color:var(--teal)}
+form{background:#fff;border:1px solid var(--line);border-radius:14px;padding:clamp(24px,3vw,40px);display:grid;gap:18px;box-shadow:0 24px 50px -36px rgba(13,27,46,.4)}
+.row{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:18px}
+label{display:grid;gap:6px;font-size:14.5px;font-weight:500}
+input,select,textarea{font:inherit;font-size:16px;color:var(--ink);background:#fff;border:1px solid #cfd7de;border-radius:8px;padding:12px 14px;min-height:50px;width:100%;transition:border-color .2s}
+input:focus,select:focus,textarea:focus{border-color:var(--teal);outline:none;box-shadow:0 0 0 3px rgba(19,158,163,.18)}
+textarea{min-height:130px;resize:vertical}
+.err{color:#b42318;font-size:13.5px;font-weight:500}
+input[aria-invalid=true],textarea[aria-invalid=true]{border-color:#d92d20}
+#sent{display:none;color:var(--teal-d);font-weight:500;font-size:15px;margin:0}
+@media(max-width:900px){.cgrid{grid-template-columns:1fr}}
+
+footer{background:var(--navy);color:#9fadbb;font-size:14.5px}
+.fcols{display:grid;grid-template-columns:minmax(0,1.4fr) repeat(3,minmax(0,1fr));gap:36px;padding:64px max(5vw,16px) 40px}
+@media(max-width:900px){.fcols{grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr))}}
+.fcols img{width:220px;margin-bottom:18px}
+.fcols h4{color:#fff;font-weight:600;font-size:15.5px;margin:6px 0 14px}
+.fcols a,.fcols span{display:block;text-decoration:none;padding:4px 0}
+.fcols a:hover{color:#fff}
+.fbot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;padding:22px max(5vw,16px);border-top:1px solid #1d3250}
+.hero .txt>*{animation:rise .5s cubic-bezier(.2,.7,.2,1) both}.hero .txt>*:nth-child(2){animation-delay:.08s}.hero .txt>*:nth-child(3){animation-delay:.16s}.hero .txt>*:nth-child(4){animation-delay:.24s}
+@keyframes rise{from{opacity:.001;transform:translateY(8px)}}
+.wv{animation:drift 10s ease-in-out infinite alternate}
+@keyframes drift{to{transform:translateX(-30px)}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.hero .txt>*,.wv{animation:none!important}.svc,.btn{transition:none}}
+</style>
+</head>
+<body>
+
+<header>
+ <div class="wrap">
+  <a class="brand" href="#top"><img src="logo.png" alt="AXON Yacht Finishing" width="1000" height="419"></a>
+  <nav id="nav" aria-label="Main">
+   <ul>
+    <li><a href="#about">About us</a></li>
+    <li><a href="#services">Services</a></li>
+    <li><a href="#model">How we work</a></li>
+    <li><a href="#mobilisation">Mobilisation</a></li>
+    <li><a href="#contact">Contact</a></li>
+   </ul>
+  </nav>
+  <a class="btn cta" href="#contact">Discuss a project</a>
+  <button id="menu" aria-label="Open menu" aria-expanded="false" aria-controls="nav"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
+ </div>
+</header>
+
+<main id="top">
+<section class="hero">
+ <div class="txt">
+  <div class="kick">Yacht finishing &amp; painting</div>
+  <h1>Precision in every detail.</h1>
+  <p>Professional yacht painting and finishing teams for new-build, refit and maintenance projects.</p>
+  <div>
+   <div class="acts">
+    <a class="btn" href="#contact">Discuss your project <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a>
+    <a class="btn line" href="#services">Our services</a>
+   </div>
+   <div class="ticks" id="ticks"></div>
+  </div>
+ </div>
+ <div class="panel">
+  <svg class="waves" viewBox="0 0 800 300" preserveAspectRatio="none" aria-hidden="true">
+   <path class="wv" d="M-40 120 C160 60 420 70 600 110 S800 150 860 120" stroke="#139ea3" stroke-width="3" fill="none" opacity=".55"/>
+   <path class="wv" d="M-40 180 C180 130 440 140 620 175 S800 205 860 190" stroke="#139ea3" stroke-width="1.5" fill="none" opacity=".35"/>
+   <path d="M-40 240 C200 205 460 215 640 240 S800 262 860 255" stroke="#ffffff" stroke-width="1" fill="none" opacity=".12"/>
+  </svg>
+  <img src="logo-white.png" alt="" width="1000" height="419">
+  <div class="badge"><b>27+</b><span>years of combined<br>team experience</span></div>
+ </div>
+</section>
+
+<section class="strip">
+ <div class="wrap">
+  <div><b>15m to megayacht</b><span>Yachts from around 15 metres to megayacht projects</span></div>
+  <div><b>Europe &amp; Asia</b><span>International team mobilisation</span></div>
+  <div><b>Specialists &amp; teams</b><span>Flexible supply for every project size</span></div>
+ </div>
+</section>
+
+<section id="about" class="band">
+ <div class="wrap about">
+  <div>
+   <div class="kick">Who we are</div>
+   <h2>A Greece-based finishing team, trained in Europe's leading shipyards.</h2>
+   <p class="lead">AXON Yacht Finishing is a yacht finishing subcontractor built around an experienced team of skilled professionals, with more than 27 years of combined hands-on experience gained at prestigious shipyards across Europe.</p>
+   <p class="lead">We support yacht builders, shipyards and refit projects with reliable personnel, practical expertise and a strong focus on finish quality.</p>
+   <a class="btn line" href="#model" style="margin-top:8px">How we work</a>
+  </div>
+  <div class="quote">
+   <p>Our experience spans yachts from approximately 15 metres through to megayacht projects, with personnel and teams ready to mobilise across Europe and Asia.</p>
+   <p class="note">Team experience refers to the combined professional experience of AXON's team members; it does not represent the operating history of the AXON company.</p>
+  </div>
+ </div>
+</section>
+
+<section id="services" class="band alt">
+ <div class="wrap">
+  <div class="head">
+   <div><div class="kick">Our services</div><h2>From bare substrate<br>to final gloss.</h2></div>
+   <p class="lead">Finishing support for new-build, refit and maintenance projects, delivered to your project specifications.</p>
+  </div>
+  <div class="grid" id="svcs"></div>
+ </div>
+</section>
+
+<section id="model" class="band">
+ <div class="wrap">
+  <div class="kick">How we work</div>
+  <h2>Your specialist subcontracting partner.</h2>
+  <p class="lead">We supply experienced yacht finishing professionals and complete working teams to shipyards, yacht builders and refit contractors: flexible access to skilled manpower, with high workmanship standards maintained.</p>
+  <div class="two">
+   <div class="opt">
+    <h3>Individual specialists</h3>
+    <p>Experienced professionals who join your existing crew where a specific skill is needed.</p>
+    <ul class="ck"><li>Cover workload peaks</li><li>Add specialist finishing skills</li><li>Integrate with your site team</li></ul>
+   </div>
+   <div class="opt dark">
+    <h3>Complete working teams</h3>
+    <p>A coordinated AXON team mobilised to take on a defined finishing scope.</p>
+    <ul class="ck"><li>Support demanding project schedules</li><li>New-build, refit and maintenance</li><li>Team size matched to the project</li></ul>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section id="mobilisation" class="band mob">
+ <div class="wrap mobg">
+  <div>
+   <div class="kick">International mobilisation</div>
+   <h2>We come to your shipyard.</h2>
+   <p class="lead">Depending on the assignment, AXON organises the mobilisation of individual professionals or full teams to your shipyard or project location, throughout Europe and Asia.</p>
+   <p class="note">Availability, team size, duration and mobilisation arrangements are agreed for each project, subject to scope, scheduling and applicable work requirements.</p>
+  </div>
+  <ol class="steps" id="steps"></ol>
+ </div>
+</section>
+
+<section class="band">
+ <div class="wrap">
+  <div class="kick">Why work with AXON</div>
+  <h2>Dependable people, a finish that holds up to inspection.</h2>
+  <div class="why" id="why"></div>
+ </div>
+</section>
+
+<section id="contact" class="band contact">
+ <div class="wrap cgrid">
+  <div>
+   <div class="kick">Let's discuss your project</div>
+   <h2>Tell us about your yacht and your timeline.</h2>
+   <p class="lead">Share the scope and dates, and we will come back to you with team availability and mobilisation options.</p>
+   <div class="info">
+    <a href="mailto:info@axonyachtfinishing.com"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></span>info@axonyachtfinishing.com</a>
+    <div><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg></span>Greece · International project support</div>
+   </div>
+  </div>
+  <form id="f" novalidate>
+   <div class="row">
+    <label>Name *<input id="f-name" required autocomplete="name" aria-describedby="f-name-err"><span class="err" id="f-name-err" data-msg="Enter your name"></span></label>
+    <label>Company / shipyard<input id="f-co" autocomplete="organization"></label>
+   </div>
+   <div class="row">
+    <label>Email *<input id="f-mail" type="email" required autocomplete="email" aria-describedby="f-mail-err"><span class="err" id="f-mail-err" data-msg="Enter a valid email address"></span></label>
+    <label>Project type<select id="f-type"><option>New-build</option><option>Refit</option><option>Maintenance</option><option>Other</option></select></label>
+   </div>
+   <div class="row">
+    <label>Yacht length (m)<input id="f-len" inputmode="numeric"></label>
+    <label>Project location<input id="f-loc"></label>
+   </div>
+   <label>Scope and timeline *<textarea id="f-msg" required aria-describedby="f-msg-err"></textarea><span class="err" id="f-msg-err" data-msg="Describe the scope and timeline"></span></label>
+   <button class="btn" type="submit" style="justify-self:start">Send enquiry</button>
+   <p id="sent" role="status"></p>
+  </form>
+ </div>
+</section>
+</main>
+
+<footer>
+ <div class="wrap fcols">
+  <div><img src="logo-white.png" alt="AXON Yacht Finishing" width="1000" height="419" loading="lazy"><p>Professional yacht painting and finishing teams for new-build, refit and maintenance projects.</p></div>
+  <div><h4>Company</h4><a href="#about">About us</a><a href="#model">How we work</a><a href="#mobilisation">Mobilisation</a><a href="#contact">Contact</a></div>
+  <div><h4>Services</h4><div id="fsvc"></div></div>
+  <div><h4>Contact</h4><a href="mailto:info@axonyachtfinishing.com">info@axonyachtfinishing.com</a><span>Greece</span><span>International project support</span></div>
+ </div>
+ <div class="wrap fbot"><span>© <span id="yr">2026</span> AXON Yacht Finishing</span><span>Imprint · Privacy policy</span></div>
+</footer>
+
+<script>
+{
+const ic={
+ spray:'<path d="M4 9h7v11H4z"/><path d="M7 9V5h3"/><path d="M14 6h.01M17 4h.01M17 8h.01M20 6h.01M20 10h.01"/>',
+ sand:'<rect x="3" y="8" width="18" height="8" rx="2"/><path d="M7 8V5h10v3M3 19h18"/>',
+ fair:'<path d="M3 17c4-6 14-6 18 0"/><path d="M4 20h16M12 4v6m-3-3h6"/>',
+ layers:'<path d="m12 3 9 5-9 5-9-5z"/><path d="m3 13 9 5 9-5"/>',
+ room:'<path d="M3 20V9l9-5 9 5v11z"/><path d="M9 20v-6h6v6"/>',
+ wood:'<circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r="1.2"/>',
+ check:'<circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/>',
+ tick:'<path d="m5 12 5 5 9-10"/>'
+};
+const svg=(k,w=1.6)=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ic[k]}</svg>`;
+const $=id=>document.getElementById(id);
+const svcs=[
+ ['spray','Yacht painting & finishing','Painting and finishing support for new-build, refit and maintenance projects.'],
+ ['sand','Surface preparation & sanding','Preparation of surfaces and substrates to create a clean, consistent foundation for finishing.'],
+ ['fair','Fairing & filling','Fairing and filling work to achieve smooth surfaces, accurate contours and refined profiles.'],
+ ['layers','Primer & topcoat applications','Professional application of primer systems and topcoats in line with project specifications.'],
+ ['room','Interior painting','Painting and finishing support for yacht interior spaces and components.'],
+ ['wood','Wood finishing & polishing','Finishing and polishing of interior wood surfaces to achieve a refined appearance.']
+];
+$('svcs').innerHTML=svcs.map(([i,t,d])=>`<div class="svc"><div class="ic">${svg(i)}</div><h3>${t}</h3><p>${d}</p></div>`).join('');
+$('fsvc').innerHTML=svcs.map(s=>`<a href="#services">${s[1]}</a>`).join('');
+$('ticks').innerHTML=['Skilled teams','International project support','15m yachts to megayachts'].map(t=>`<span>${svg('tick',2.4)}${t}</span>`).join('');
+for(const li of document.querySelectorAll('.ck li'))li.insertAdjacentHTML('afterbegin',svg('tick',2.4));
+const steps=[
+ ['Scope review','Share the yacht, finishing scope and schedule.'],
+ ['Team proposal','We agree specialists or team size, duration and terms.'],
+ ['Mobilisation','AXON organises travel of the team to your yard.'],
+ ['On-site finishing','Our people work to your specification and quality standards.']
+];
+$('steps').innerHTML=steps.map(([t,d],n)=>`<li><i>${n+1}</i><div><b>${t}</b><span>${d}</span></div></li>`).join('');
+const why=['More than 27 years of combined team experience','Experience gained at prestigious European shipyards','Capability from 15 metres to megayacht scale','Flexible supply of individual specialists or complete teams','Support for new-build, refit and maintenance projects','Commitment to precision, quality and dependable project support'];
+$('why').innerHTML=why.map(t=>`<div>${svg('check',1.4)}<p>${t}</p></div>`).join('');
+
+const nav=$('nav'),menu=$('menu');
+menu.addEventListener('click',()=>{const o=nav.classList.toggle('open');menu.setAttribute('aria-expanded',o)});
+nav.addEventListener('click',e=>{if(e.target.tagName==='A'){nav.classList.remove('open');menu.setAttribute('aria-expanded',false)}});
+$('yr').textContent=new Date().getFullYear();
+
+const sent=$('sent');
+$('f').addEventListener('submit',e=>{
+ e.preventDefault();
+ const v=id=>$(id).value.trim();
+ let bad=null;
+ for(const id of ['f-name','f-mail','f-msg']){const el=$(id),er=$(id+'-err');
+  const ok=id==='f-mail'?/^\S+@\S+\.\S+$/.test(v(id)):!!v(id);
+  el.setAttribute('aria-invalid',!ok);er.textContent=ok?'':er.dataset.msg;if(!ok&&!bad)bad=el}
+ if(bad){bad.focus();sent.style.display='none';return}
+ const body=`Name: ${v('f-name')}\nCompany: ${v('f-co')}\nEmail: ${v('f-mail')}\nProject type: ${v('f-type')}\nYacht length: ${v('f-len')} m\nLocation: ${v('f-loc')}\n\n${v('f-msg')}`;
+ location.href='mailto:info@axonyachtfinishing.com?subject='+encodeURIComponent('Project enquiry – '+v('f-type'))+'&body='+encodeURIComponent(body);
+ sent.style.display='block';sent.textContent='Your email app should open with the enquiry filled in. If it does not, write to info@axonyachtfinishing.com.';
+});
+}
+</script>
+</body>
+</html>
