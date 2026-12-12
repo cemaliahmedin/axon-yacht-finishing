@@ -1,0 +1,61 @@
+{
+const ic={
+ spray:'<path d="M9 9h7.5a1.5 1.5 0 0 1 1.5 1.5v1a1.5 1.5 0 0 1-1.5 1.5H13l-1.2 7H8.6l1-7H9a2 2 0 0 1-2-2v0a2 2 0 0 1 2-2z"/><path d="M11 9V6.5h3V9"/><path d="M10.5 4.5h4"/><path d="M18 11h1.5"/><path d="M21.5 8.5l.01 0M21.5 11l.01 0M21.5 13.5l.01 0M23 10l.01 0M23 12l.01 0" stroke-width="2"/><path d="M3.5 11.5c1-.6 2-.6 3 0"/>',
+ sand:'<ellipse cx="12" cy="16.5" rx="8" ry="2.5"/><path d="M4 16.5v-1.2C4 13.5 7.6 12 12 12s8 1.5 8 3.3v1.2"/><path d="M9.5 12.3c0-2.5 1.1-4.8 2.5-4.8s2.5 2.3 2.5 4.8"/><path d="M12 7.5V4.5h5"/><path d="M3 21h2.5M8 21.5h2M14 21.5h2M18.5 21H21"/>',
+ fair:'<path d="M2.5 20c5-2.6 14-2.6 19 0"/><path d="M5 17.6 8 11h7l1.5 6.4c-3.8-.9-7.6-.8-11.5.2z"/><path d="M10 11V8.5h3V11"/><rect x="9.5" y="3" width="4" height="5.5" rx="1.2"/>',
+ layers:'<rect x="3" y="3.5" width="13" height="5" rx="1.5"/><path d="M16 6h2.5a1.5 1.5 0 0 1 1.5 1.5v2a1.5 1.5 0 0 1-1.5 1.5H10v3"/><rect x="8.5" y="14" width="3" height="7" rx="1"/><path d="M3 13.5h3M3 17h3M3 20.5h3" opacity=".55"/>',
+ room:'<path d="M3 3h10v18H3z" opacity=".5"/><path d="M3 12.5h10" opacity=".5"/><g transform="translate(0 24) scale(1 -1)"><rect x="14" y="2.5" width="5.5" height="7" rx="1"/><path d="M14 7.5h5.5"/><path d="M15.5 9.5v1.5h2.5V9.5"/><path d="M16.75 11v4.5"/><path d="M15.6 15.5h2.3l-.3 6h-1.7z"/></g>',
+ wood:'<rect x="3" y="6" width="18" height="12" rx="1.5"/><path d="M3 10c4 0 5-2 9-2s5 2 9 2"/><path d="M3 14.5c3 0 4.5-1.5 7.5-1.5 2 0 3 1 4.5 1"/><ellipse cx="16.5" cy="14.2" rx="1.6" ry="1"/><path d="M19 2.5v2.5M17.75 3.75h2.5" stroke-width="1.4"/>',
+ check:'<circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/>',
+ tick:'<path d="m5 12 5 5 9-10"/>'
+};
+const svg=(k,w=1.6)=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ic[k]}</svg>`;
+const $=id=>document.getElementById(id);
+const svcs=[
+ ['spray','Yacht painting & finishing','Painting and finishing support for new-build, refit and maintenance projects.'],
+ ['sand','Surface preparation & sanding','Preparation of surfaces and substrates to create a clean, consistent foundation for finishing.'],
+ ['fair','Fairing & filling','Fairing and filling work to achieve smooth surfaces, accurate contours and refined profiles.'],
+ ['layers','Primer & topcoat applications','Professional application of primer systems and topcoats in line with project specifications.'],
+ ['room','Interior painting','Painting and finishing support for yacht interior spaces and components.'],
+ ['wood','Wood finishing & polishing','Finishing and polishing of interior wood surfaces to achieve a refined appearance.']
+];
+$('svcs').innerHTML=svcs.map(([i,t,d])=>`<div class="svc"><div class="ic">${svg(i)}</div><h3>${t}</h3><p>${d}</p></div>`).join('');
+$('fsvc').innerHTML=svcs.map(s=>`<a href="#services">${s[1]}</a>`).join('');
+$('ticks').innerHTML=['Skilled teams','International project support','Primer to topcoat'].map(t=>`<span>${svg('tick',2.4)}${t}</span>`).join('');
+for(const li of document.querySelectorAll('.ck li'))li.insertAdjacentHTML('afterbegin',svg('tick',2.4));
+const steps=[
+ ['Scope review','Share the yacht, finishing scope and schedule.'],
+ ['Team proposal','We agree specialists or team size, duration and terms.'],
+ ['Mobilisation','AXON organises travel of the team to your yard.'],
+ ['On-site finishing','Our people work to your specification and quality standards.']
+];
+$('steps').innerHTML=steps.map(([t,d],n)=>`<li><i>${n+1}</i><div><b>${t}</b><span>${d}</span></div></li>`).join('');
+const why=['More than 27 years of combined team experience','Experience gained at prestigious European shipyards','Capability from 15 metres to megayacht scale','Flexible supply of individual specialists or complete teams','Support for new-build, refit and maintenance projects','Commitment to precision, quality and dependable project support'];
+$('why').innerHTML=why.map(t=>`<div>${svg('check',1.4)}<p>${t}</p></div>`).join('');
+
+const nav=$('nav'),menu=$('menu');
+const setNav=o=>{nav.classList.toggle('open',o);menu.setAttribute('aria-expanded',o);document.documentElement.classList.toggle('lock',o)};
+menu.addEventListener('click',()=>setNav(!nav.classList.contains('open')));
+matchMedia('(min-width:961px)').addEventListener('change',e=>{if(e.matches)setNav(false)});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&nav.classList.contains('open')){setNav(false);menu.focus()}});
+nav.addEventListener('click',e=>{if(e.target.closest('a'))setNav(false)});
+$('yr').textContent=new Date().getFullYear();
+const tb=$('top-btn');let tk=false;
+const onS=()=>{tb.classList.toggle('show',scrollY>700);tk=false};
+addEventListener('scroll',()=>{if(!tk){tk=true;requestAnimationFrame(onS)}},{passive:true});onS();
+tb.addEventListener('click',()=>{scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});$('top').focus?.({preventScroll:true})});
+
+const sent=$('sent');
+$('f').addEventListener('submit',e=>{
+ e.preventDefault();
+ const v=id=>$(id).value.trim();
+ let bad=null;
+ for(const id of ['f-name','f-mail','f-msg']){const el=$(id),er=$(id+'-err');
+  const ok=id==='f-mail'?/^\S+@\S+\.\S+$/.test(v(id)):!!v(id);
+  el.setAttribute('aria-invalid',!ok);er.textContent=ok?'':er.dataset.msg;if(!ok&&!bad)bad=el}
+ if(bad){bad.focus();sent.style.display='none';return}
+ const body=`Name: ${v('f-name')}\nCompany: ${v('f-co')}\nEmail: ${v('f-mail')}\nProject type: ${v('f-type')}\nYacht length: ${v('f-len')} m\nLocation: ${v('f-loc')}\n\n${v('f-msg')}`;
+ location.href='mailto:info@axonyachtfinishing.com?subject='+encodeURIComponent('Project enquiry – '+v('f-type'))+'&body='+encodeURIComponent(body);
+ sent.style.display='block';sent.textContent='Your email app should open with the enquiry filled in. If it does not, write to info@axonyachtfinishing.com.';
+});
+}
