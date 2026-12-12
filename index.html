@@ -7,6 +7,14 @@
 <meta name="claude:search" content="Company website for a Greece-based yacht painting and finishing subcontractor. Visitors read about its services, team-supply business model and international mobilisation, then send a project enquiry. Clean white and navy design with teal accents and the company's yacht logo, like a premium marine contractor landing page.">
 <meta name="description" content="AXON Yacht Finishing supplies experienced yacht painting and finishing professionals and complete teams for new-build, refit and maintenance projects across Europe and Asia.">
 <link rel="icon" href="logo.png">
+<meta name="theme-color" content="#0d1b2e">
+<meta property="og:type" content="website">
+<meta property="og:title" content="AXON Yacht Finishing">
+<meta property="og:description" content="Yacht painting and finishing teams for shipyards, yacht builders and refit contractors across Europe and Asia.">
+<meta property="og:url" content="https://cemaliahmedin.github.io/axon-yacht-finishing/">
+<meta property="og:image" content="https://cemaliahmedin.github.io/axon-yacht-finishing/share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://cemaliahmedin.github.io/axon-yacht-finishing/">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
@@ -58,16 +66,16 @@ nav a:hover::after{right:0}
 }
 
 /* hero */
-.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);min-height:min(82vh,720px)}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);min-height:calc(100svh - 84px)}
 .hero .txt{display:flex;flex-direction:column;justify-content:center;padding:clamp(48px,7vw,96px) clamp(24px,5vw,72px) clamp(48px,7vw,96px) max(5vw,16px)}
-.hero h1{font-size:clamp(40px,5vw,64px);font-weight:600;line-height:1.05;margin-bottom:.4em}
-.hero p{font-size:clamp(17px,1.5vw,20px);color:var(--soft);max-width:36ch}
+.hero h1{font-size:clamp(34px,3.9vw,54px);font-weight:600;line-height:1.05;margin-bottom:.4em}
+.hero p{font-size:clamp(17px,1.4vw,19px);color:var(--soft);max-width:42ch}
 .acts{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}
 .ticks{display:flex;flex-wrap:wrap;gap:8px 22px;margin-top:38px;font-size:14.5px;color:var(--soft);font-weight:500}
 .ticks span{display:flex;align-items:center;gap:8px}
 .ticks svg{width:18px;height:18px;color:var(--teal)}
 .panel{position:relative;background:radial-gradient(120% 90% at 70% 20%,#1d3b5c 0%,#0d1b2e 60%,#08121f 100%);display:grid;place-items:center;overflow:hidden;padding:48px 32px}
-.panel>img{position:relative;width:min(84%,520px);filter:drop-shadow(0 18px 40px rgba(0,0,0,.35))}
+.mark{position:relative;text-align:center;color:#fff;width:min(90%,560px)}.mark img{width:min(70%,380px);margin:0 auto 26px;filter:drop-shadow(0 18px 40px rgba(0,0,0,.35))}.hero .big{color:#fff;max-width:none;font-size:clamp(34px,4.4vw,64px);font-weight:600;line-height:1.05;letter-spacing:-.01em;margin:0}.hero .big span{font-weight:300;color:#6fd6da}
 .panel svg.waves{position:absolute;inset:auto 0 0 0;width:100%;height:46%}
 .badge{position:absolute;left:28px;bottom:28px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);color:#fff;border-radius:10px;padding:14px 18px;display:flex;gap:14px;align-items:center}
 .badge b{font-size:34px;font-weight:600;color:#6fd6da;line-height:1}
@@ -120,7 +128,7 @@ nav a:hover::after{right:0}
 .mobg{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(32px,6vw,90px);align-items:start}
 .steps{list-style:none;padding:0;margin:0;display:grid;gap:14px}
 .steps li{display:grid;grid-template-columns:52px minmax(0,1fr);gap:18px;align-items:start;background:var(--navy2);border:1px solid #21405f;border-radius:12px;padding:22px}
-.steps i{font-style:normal;width:52px;height:52px;border-radius:10px;background:var(--teal);color:#fff;display:grid;place-items:center;font-weight:600;font-size:18px}
+.steps i{font-style:normal;width:52px;height:52px;border-radius:10px;background:var(--tealink);color:#fff;display:grid;place-items:center;font-weight:600;font-size:18px}
 .steps b{font-weight:600;display:block;font-size:17px}
 .steps span{color:#c2cdd8;font-size:15px}
 @media(max-width:900px){.mobg{grid-template-columns:1fr}}
@@ -178,7 +186,7 @@ footer{background:var(--navy);color:#9fadbb;font-size:14.5px}
     <li><a href="#contact">Contact</a></li>
    </ul>
   </nav>
-  <a class="btn cta" href="#contact">Discuss a project</a>
+  <a class="btn cta" href="#contact">Discuss your project</a>
   <button id="menu" aria-label="Open menu" aria-expanded="false" aria-controls="nav"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
  </div>
 </header>
@@ -186,9 +194,9 @@ footer{background:var(--navy);color:#9fadbb;font-size:14.5px}
 <main id="top">
 <section class="hero">
  <div class="txt">
-  <div class="kick">Yacht finishing &amp; painting</div>
-  <h1>Precision in every detail.</h1>
-  <p>Professional yacht painting and finishing teams for new-build, refit and maintenance projects.</p>
+  <div class="kick">Precision in every detail</div>
+  <h1>Yacht painting and finishing teams for shipyards and refit yards.</h1>
+  <p>Skilled specialists or complete teams for new-build, refit and maintenance projects.</p>
   <div>
    <div class="acts">
     <a class="btn" href="#contact">Discuss your project <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a>
@@ -203,14 +211,14 @@ footer{background:var(--navy);color:#9fadbb;font-size:14.5px}
    <path class="wv" d="M-40 180 C180 130 440 140 620 175 S800 205 860 190" stroke="#139ea3" stroke-width="1.5" fill="none" opacity=".35"/>
    <path d="M-40 240 C200 205 460 215 640 240 S800 262 860 255" stroke="#ffffff" stroke-width="1" fill="none" opacity=".12"/>
   </svg>
-  <img src="logo-white.png" alt="" width="1000" height="419">
+  <div class="mark"><img src="emblem-white.png" alt="" width="561" height="205"><p class="big">15&nbsp;m <span>to</span> megayacht</p></div>
   <div class="badge"><b>27+</b><span>years of combined<br>team experience</span></div>
  </div>
 </section>
 
 <section class="strip">
  <div class="wrap">
-  <div><b>15m to megayacht</b><span>Yachts from around 15 metres to megayacht projects</span></div>
+  <div><b>New-build &amp; refit</b><span>Plus maintenance projects, inside and out</span></div>
   <div><b>Europe &amp; Asia</b><span>International team mobilisation</span></div>
   <div><b>Specialists &amp; teams</b><span>Flexible supply for every project size</span></div>
  </div>
@@ -321,18 +329,18 @@ footer{background:var(--navy);color:#9fadbb;font-size:14.5px}
   <div><h4>Services</h4><div id="fsvc"></div></div>
   <div><h4>Contact</h4><a href="mailto:info@axonyachtfinishing.com">info@axonyachtfinishing.com</a><span>Greece</span><span>International project support</span></div>
  </div>
- <div class="wrap fbot"><span>© <span id="yr">2026</span> AXON Yacht Finishing</span><span>Imprint · Privacy policy</span></div>
+ <div class="wrap fbot"><span>© <span id="yr">2026</span> AXON Yacht Finishing</span><span>Greece · Europe &amp; Asia</span></div>
 </footer>
 
 <script>
 {
 const ic={
- spray:'<path d="M4 9h7v11H4z"/><path d="M7 9V5h3"/><path d="M14 6h.01M17 4h.01M17 8h.01M20 6h.01M20 10h.01"/>',
- sand:'<rect x="3" y="8" width="18" height="8" rx="2"/><path d="M7 8V5h10v3M3 19h18"/>',
- fair:'<path d="M3 17c4-6 14-6 18 0"/><path d="M4 20h16M12 4v6m-3-3h6"/>',
- layers:'<path d="m12 3 9 5-9 5-9-5z"/><path d="m3 13 9 5 9-5"/>',
- room:'<path d="M3 20V9l9-5 9 5v11z"/><path d="M9 20v-6h6v6"/>',
- wood:'<circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r="1.2"/>',
+ spray:'<path d="M9 9h7.5a1.5 1.5 0 0 1 1.5 1.5v1a1.5 1.5 0 0 1-1.5 1.5H13l-1.2 7H8.6l1-7H9a2 2 0 0 1-2-2v0a2 2 0 0 1 2-2z"/><path d="M11 9V6.5h3V9"/><path d="M10.5 4.5h4"/><path d="M18 11h1.5"/><path d="M21.5 8.5l.01 0M21.5 11l.01 0M21.5 13.5l.01 0M23 10l.01 0M23 12l.01 0" stroke-width="2"/><path d="M3.5 11.5c1-.6 2-.6 3 0"/>',
+ sand:'<ellipse cx="12" cy="16.5" rx="8" ry="2.5"/><path d="M4 16.5v-1.2C4 13.5 7.6 12 12 12s8 1.5 8 3.3v1.2"/><path d="M9.5 12.3c0-2.5 1.1-4.8 2.5-4.8s2.5 2.3 2.5 4.8"/><path d="M12 7.5V4.5h5"/><path d="M3 21h2.5M8 21.5h2M14 21.5h2M18.5 21H21"/>',
+ fair:'<path d="M2.5 20c5-2.6 14-2.6 19 0"/><path d="M5 17.6 8 11h7l1.5 6.4c-3.8-.9-7.6-.8-11.5.2z"/><path d="M10 11V8.5h3V11"/><rect x="9.5" y="3" width="4" height="5.5" rx="1.2"/>',
+ layers:'<rect x="3" y="3.5" width="13" height="5" rx="1.5"/><path d="M16 6h2.5a1.5 1.5 0 0 1 1.5 1.5v2a1.5 1.5 0 0 1-1.5 1.5H10v3"/><rect x="8.5" y="14" width="3" height="7" rx="1"/><path d="M3 13.5h3M3 17h3M3 20.5h3" opacity=".55"/>',
+ room:'<path d="M3 3h10v18H3z" opacity=".5"/><path d="M3 12.5h10" opacity=".5"/><g transform="translate(0 24) scale(1 -1)"><rect x="14" y="2.5" width="5.5" height="7" rx="1"/><path d="M14 7.5h5.5"/><path d="M15.5 9.5v1.5h2.5V9.5"/><path d="M16.75 11v4.5"/><path d="M15.6 15.5h2.3l-.3 6h-1.7z"/></g>',
+ wood:'<rect x="3" y="6" width="18" height="12" rx="1.5"/><path d="M3 10c4 0 5-2 9-2s5 2 9 2"/><path d="M3 14.5c3 0 4.5-1.5 7.5-1.5 2 0 3 1 4.5 1"/><ellipse cx="16.5" cy="14.2" rx="1.6" ry="1"/><path d="M19 2.5v2.5M17.75 3.75h2.5" stroke-width="1.4"/>',
  check:'<circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/>',
  tick:'<path d="m5 12 5 5 9-10"/>'
 };
@@ -348,7 +356,7 @@ const svcs=[
 ];
 $('svcs').innerHTML=svcs.map(([i,t,d])=>`<div class="svc"><div class="ic">${svg(i)}</div><h3>${t}</h3><p>${d}</p></div>`).join('');
 $('fsvc').innerHTML=svcs.map(s=>`<a href="#services">${s[1]}</a>`).join('');
-$('ticks').innerHTML=['Skilled teams','International project support','15m yachts to megayachts'].map(t=>`<span>${svg('tick',2.4)}${t}</span>`).join('');
+$('ticks').innerHTML=['Skilled teams','International project support','Primer to topcoat'].map(t=>`<span>${svg('tick',2.4)}${t}</span>`).join('');
 for(const li of document.querySelectorAll('.ck li'))li.insertAdjacentHTML('afterbegin',svg('tick',2.4));
 const steps=[
  ['Scope review','Share the yacht, finishing scope and schedule.'],
