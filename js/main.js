@@ -45,6 +45,34 @@ const onS=()=>{tb.classList.toggle('show',scrollY>700);tk=false};
 addEventListener('scroll',()=>{if(!tk){tk=true;requestAnimationFrame(onS)}},{passive:true});onS();
 tb.addEventListener('click',()=>{scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});$('top').focus?.({preventScroll:true})});
 
+// Projects: rendered from data/projects.json (managed in /admin)
+(async()=>{
+ let data;
+ try{const r=await fetch('data/projects.json?'+Date.now());if(!r.ok)return;data=await r.json()}catch{return}
+ const list=(data.projects||[]).filter(p=>p.published!==false&&p.title);
+ if(!list.length)return;
+ const grid=$('pgrid'),dlg=$('pdlg');
+ const el=(t,c,txt)=>{const e=document.createElement(t);if(c)e.className=c;if(txt!=null)e.textContent=txt;return e};
+ const meta=p=>[p.vessel,p.location,p.year].filter(Boolean).join(' · ');
+ const img=(src,alt)=>{const i=new Image();i.src=src;i.alt=alt;i.loading='lazy';i.decoding='async';return i};
+ list.forEach(p=>{
+  const b=el('button','pcard');b.type='button';
+  const ph=el('div','ph');if(p.cover||(p.images||[])[0])ph.append(img(p.cover||p.images[0],p.title));
+  const t=el('div','pt');t.append(el('p','pmeta',meta(p)),el('h3',null,p.title),el('p',null,p.summary||''));
+  b.append(ph,t);
+  b.addEventListener('click',()=>{
+   const g=$('pdlg-g');g.replaceChildren(...[p.cover,...(p.images||[])].filter((v,i,a)=>v&&a.indexOf(v)===i).map(s=>img(s,p.title)));
+   g.hidden=!g.children.length;
+   $('pdlg-m').textContent=meta(p);$('pdlg-t').textContent=p.title;$('pdlg-d').textContent=p.description||p.summary||'';
+   dlg.showModal();dlg.scrollTop=0;
+  });
+  grid.append(b);
+ });
+ $('pdlg-x').addEventListener('click',()=>dlg.close());
+ dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close()});
+ $('projects').hidden=false;document.querySelectorAll('[data-proj]').forEach(n=>n.hidden=false);
+})();
+
 // Form delivery: Web3Forms (works on GitHub Pages and any hosting).
 // Paste the access key emailed by web3forms.com to info@axonyachtfinishing.com here:
 const FORM_KEY='';

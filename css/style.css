@@ -161,6 +161,28 @@ footer{background:var(--navy);color:#9fadbb;font-size:14.5px}
 @keyframes sway{from{transform:translateX(0)}to{transform:translateX(-8px)}}
 .hero .big{opacity:0;animation:show .6s ease 1.2s forwards}
 @media(prefers-reduced-motion:reduce){.ln{display:none}.fw,.ft,.hero .big{animation:none;opacity:1}}
+/* projects */
+.pgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:22px;margin-top:48px}
+.pcard{display:flex;flex-direction:column;text-align:left;background:#fff;border:1px solid var(--line);border-radius:12px;overflow:hidden;padding:0;font:inherit;color:inherit;transition:border-color .25s,box-shadow .25s,transform .25s}
+.pcard .ph{aspect-ratio:4/3;background:var(--alt);overflow:hidden}
+.pcard img{width:100%;height:100%;object-fit:cover;transition:transform .4s cubic-bezier(.2,.8,.2,1)}
+.pcard .pt{padding:22px 24px 26px}
+.pcard h3{margin:4px 0 8px}
+.pcard p{margin:0;color:var(--soft);font-size:15.5px}
+.pmeta{font-size:14px;font-weight:500;color:var(--tealink);margin:0}
+.pcard:active{transform:scale(.99)}
+dialog#pdlg{width:min(960px,calc(100% - 32px));max-height:calc(100dvh - 32px);padding:0;border:0;border-radius:14px;overflow:auto;color:var(--ink)}
+dialog#pdlg::backdrop{background:rgba(8,18,31,.72)}
+dialog#pdlg[open]{animation:dlg .22s cubic-bezier(.2,.8,.2,1)}
+@keyframes dlg{from{opacity:0;transform:translateY(12px) scale(.98)}}
+.pgal{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;background:var(--navy)}
+.pgal img{flex:0 0 100%;width:100%;max-height:62vh;object-fit:contain;scroll-snap-align:start}
+.pbody{padding:24px clamp(20px,3vw,36px) 32px}
+.pbody h3{font-size:24px;margin:6px 0 12px}
+.pbody p:last-child{white-space:pre-line;color:var(--soft);margin:0}
+.pclose{position:sticky;top:10px;float:right;margin:10px 10px -54px 0;z-index:2;width:44px;height:44px;border-radius:50%;border:0;background:rgba(255,255,255,.92);color:var(--navy);font-size:26px;line-height:1}
+@media(prefers-reduced-motion:reduce){dialog#pdlg[open]{animation:none}}
+@media(hover:hover) and (pointer:fine){.pcard:hover{border-color:var(--teal);box-shadow:0 18px 40px -22px rgba(13,27,46,.35);transform:translateY(-3px)}.pcard:hover img{transform:scale(1.03)}}
 @media(hover:hover) and (pointer:fine){.btn:hover{background:var(--teal-d);box-shadow:0 10px 24px -12px rgba(10,116,121,.8)}.btn.line:hover{background:var(--navy);color:#fff}nav a:hover::after{right:0}.svc:hover{border-color:var(--teal);box-shadow:0 18px 40px -22px rgba(13,27,46,.35);transform:translateY(-3px)}.fcols a:hover{color:#fff}}
 html{-webkit-tap-highlight-color:transparent;-webkit-text-size-adjust:100%}
 a,button,select,input[type=submit]{touch-action:manipulation}
