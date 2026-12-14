@@ -30,9 +30,17 @@ const steps=[
  ['Mobilisation','AXON organises travel of the team to your yard.'],
  ['On-site finishing','Our people work to your specification and quality standards.']
 ];
-$('steps').innerHTML=steps.map(([t,d],n)=>`<li><i>${n+1}</i><div><b>${t}</b><span>${d}</span></div></li>`).join('');
+const steps2=[
+ ['Project assessment','We review your project’s scope, technical requirements, expected workload and schedule to understand exactly what the project demands.'],
+ ['Dedicated team planning','We organise a professional AXON finishing team with the appropriate skills and experience, tailored to your project’s requirements and expected duration.'],
+ ['International mobilisation','We coordinate the mobilisation and travel arrangements of our team, ensuring a planned and organised arrival at your shipyard or project location.'],
+ ['Professional project execution','Our team carries out the agreed finishing scope with precision, coordination and a strong commitment to quality, safety and project standards.']
+];
+const stEl=$('steps'),st2=stEl.dataset.copy==='2';
+stEl.innerHTML=(st2?steps2:steps).map(([t,d],n)=>`<li><i>${st2?String(n+1).padStart(2,'0'):n+1}</i><div><b>${t}</b><span>${d}</span></div></li>`).join('');
 const why=['More than 27 years of combined team experience','Experience gained at prestigious European shipyards','Capability from 15 metres to megayacht scale','Flexible supply of individual specialists or complete teams','Support for new-build, refit and maintenance projects','Commitment to precision, quality and dependable project support'];
-$('why').innerHTML=why.map(t=>`<div>${svg('check',1.4)}<p>${t}</p></div>`).join('');
+const why2=['Experienced yacht finishing teams with proven industry expertise','Professional experience gained at prestigious European shipyards','Expertise across all yacht sizes, from new-build to complex refit projects','Dedicated teams organised around your project’s specific requirements','Comprehensive finishing capabilities, from surface preparation to final topcoat','International project mobilisation across Europe and Asia','Commitment to precision, consistency and the highest standards of workmanship'];
+const whyEl=$('why');whyEl.innerHTML=(whyEl.dataset.copy==='2'?why2:why).map(t=>`<div>${svg('check',1.4)}<p>${t}</p></div>`).join('');
 
 const nav=$('nav'),menu=$('menu');
 const setNav=o=>{nav.classList.toggle('open',o);menu.setAttribute('aria-expanded',o);document.documentElement.classList.toggle('lock',o)};
