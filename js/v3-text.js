@@ -23,7 +23,7 @@
   });
   // text blocks: a short fade-up, staggered within each block group
   document.querySelectorAll('main section:not(.hero) .wrap').forEach(w=>{
-   const items=w.querySelectorAll(':scope .lead, :scope .quote p, :scope .opt h3, :scope .opt p, :scope .svc h3, :scope .svc p, :scope .info, :scope .why p');
+   const items=w.querySelectorAll(':scope .lead, :scope .quote p, :scope .opt h3, :scope .opt p, :scope .svc h3, :scope .svc p, :scope .info, :scope .why p, :scope .stxt p, :scope .simg');
    if(items.length)gsap.from(items,{autoAlpha:0,y:14,duration:.7,stagger:.06,ease,scrollTrigger:{trigger:items[0],start:'top 90%',once:true}});
   });
   return()=>{splits.forEach(s=>s.revert());root.classList.remove('js-anim')};

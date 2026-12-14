@@ -11,6 +11,7 @@ const ic={
 };
 const svg=(k,w=1.6)=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ic[k]}</svg>`;
 const $=id=>document.getElementById(id);
+document.querySelectorAll('[data-ic]').forEach(e=>e.innerHTML=svg(e.dataset.ic));
 const svcs=[
  ['spray','Yacht painting & finishing','Painting and finishing support for new-build, refit and maintenance projects.','Professional yacht painting and finishing solutions for new-build, refit and maintenance projects, delivering exceptional surface quality, durability and a flawless final appearance.'],
  ['sand','Surface preparation & sanding','Preparation of surfaces and substrates to create a clean, consistent foundation for finishing.','Precision surface preparation and advanced sanding techniques to achieve uniform surfaces, optimal substrate conditions and the perfect foundation for high-end coating systems.'],
@@ -19,8 +20,9 @@ const svcs=[
  ['room','Interior painting','Painting and finishing support for yacht interior spaces and components.','Specialist interior painting and finishing for yacht living spaces and components, combining meticulous preparation, refined application and a flawless appearance.'],
  ['wood','Wood finishing & polishing','Finishing and polishing of interior wood surfaces to achieve a refined appearance.']
 ];
-const svEl=$('svcs'),svNew=svEl.dataset.copy==='2';
-svEl.innerHTML=svcs.map(([i,t,d,d2])=>`<div class="svc"><div class="ic">${svg(i)}</div><h3>${t}</h3><p>${svNew&&d2?d2:d}</p></div>`).join('');
+const svEl=$('svcs'),svNew=svEl&&svEl.dataset.copy==='2';
+const svIds=['painting','preparation','fairing','primer','interior','wood'],svLink=svEl&&svEl.dataset.links;
+if(svEl)svEl.innerHTML=svcs.map(([i,t,d,d2],n)=>{const tag=svLink?'a':'div',href=svLink?` href="${svLink}#${svIds[n]}"`:'';return `<${tag} class="svc"${href}><div class="ic">${svg(i)}</div><h3>${t}</h3><p>${svNew&&d2?d2:d}</p></${tag}>`}).join('');
 if($('fsvc'))$('fsvc').innerHTML=svcs.map(s=>`<a href="#services">${s[1]}</a>`).join('');
 const tkEl=$('ticks');if(tkEl)tkEl.innerHTML=(tkEl.dataset.items?tkEl.dataset.items.split('|'):['Skilled teams','International project support','Primer to topcoat']).map(t=>`<span>${svg('tick',2.4)}${t}</span>`).join('');
 for(const li of document.querySelectorAll('.ck li'))li.insertAdjacentHTML('afterbegin',svg('tick',2.4));
@@ -36,11 +38,11 @@ const steps2=[
  ['International mobilisation','We coordinate the mobilisation and travel arrangements of our team, ensuring a planned and organised arrival at your shipyard or project location.'],
  ['Professional project execution','Our team carries out the agreed finishing scope with precision, coordination and a strong commitment to quality, safety and project standards.']
 ];
-const stEl=$('steps'),st2=stEl.dataset.copy==='2';
-stEl.innerHTML=(st2?steps2:steps).map(([t,d],n)=>`<li><i>${st2?String(n+1).padStart(2,'0'):n+1}</i><div><b>${t}</b><span>${d}</span></div></li>`).join('');
+const stEl=$('steps'),st2=stEl&&stEl.dataset.copy==='2';
+if(stEl)stEl.innerHTML=(st2?steps2:steps).map(([t,d],n)=>`<li><i>${st2?String(n+1).padStart(2,'0'):n+1}</i><div><b>${t}</b><span>${d}</span></div></li>`).join('');
 const why=['More than 27 years of combined team experience','Experience gained at prestigious European shipyards','Capability from 15 metres to megayacht scale','Flexible supply of individual specialists or complete teams','Support for new-build, refit and maintenance projects','Commitment to precision, quality and dependable project support'];
 const why2=['Experienced yacht finishing teams with proven industry expertise','Professional experience gained at prestigious European shipyards','Expertise across all yacht sizes, from new-build to complex refit projects','Dedicated teams organised around your project’s specific requirements','Comprehensive finishing capabilities, from surface preparation to final topcoat','International project mobilisation across Europe and Asia','Commitment to precision, consistency and the highest standards of workmanship'];
-const whyEl=$('why');whyEl.innerHTML=(whyEl.dataset.copy==='2'?why2:why).map(t=>`<div>${svg('check',1.4)}<p>${t}</p></div>`).join('');
+const whyEl=$('why');if(whyEl)whyEl.innerHTML=(whyEl.dataset.copy==='2'?why2:why).map(t=>`<div>${svg('check',1.4)}<p>${t}</p></div>`).join('');
 
 const nav=$('nav'),menu=$('menu');
 const setNav=o=>{nav.classList.toggle('open',o);menu.setAttribute('aria-expanded',o);document.documentElement.classList.toggle('lock',o)};
@@ -48,7 +50,7 @@ menu.addEventListener('click',()=>setNav(!nav.classList.contains('open')));
 matchMedia('(min-width:961px)').addEventListener('change',e=>{if(e.matches)setNav(false)});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&nav.classList.contains('open')){setNav(false);menu.focus()}});
 nav.addEventListener('click',e=>{if(e.target.closest('a'))setNav(false)});
-$('yr').textContent=new Date().getFullYear();
+if($('yr'))$('yr').textContent=new Date().getFullYear();
 const tb=$('top-btn');let tk=false;
 const onS=()=>{tb.classList.toggle('show',scrollY>700);tk=false};
 addEventListener('scroll',()=>{if(!tk){tk=true;requestAnimationFrame(onS)}},{passive:true});onS();
@@ -60,7 +62,7 @@ tb.addEventListener('click',()=>{scrollTo({top:0,behavior:matchMedia('(prefers-r
  try{const r=await fetch('data/projects.json?'+Date.now());if(!r.ok)return;data=await r.json()}catch{return}
  const list=(data.projects||[]).filter(p=>p.published!==false&&p.title);
  if(!list.length)return;
- const grid=$('pgrid'),dlg=$('pdlg');
+ const grid=$('pgrid'),dlg=$('pdlg');if(!grid||!dlg)return;
  const el=(t,c,txt)=>{const e=document.createElement(t);if(c)e.className=c;if(txt!=null)e.textContent=txt;return e};
  const meta=p=>[p.vessel,p.location,p.year].filter(Boolean).join(' · ');
  const img=(src,alt)=>{const i=new Image();i.src=src;i.alt=alt;i.loading='lazy';i.decoding='async';return i};

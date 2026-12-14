@@ -234,3 +234,33 @@ html.lock{overflow:hidden}
 .info.big a>span:last-child{overflow-wrap:anywhere;line-height:1.4}
 @media(hover:hover) and (pointer:fine){.info.big a:hover{border-color:var(--teal)}}
 @media(max-width:960px){.cgrid.c2{grid-template-columns:1fr}}
+
+/* services page */
+.phero{background:var(--navy);color:#fff;padding:clamp(64px,9vw,120px) max(5vw,16px) clamp(48px,6vw,80px)}
+.phero h1{font-size:clamp(34px,4.4vw,60px);line-height:1.05;max-width:16ch;margin-bottom:.4em}
+.phero .lead{color:#c2cdd8;max-width:60ch}
+.phero .kick{color:#6fd6da}
+.phero .kick::before{background:linear-gradient(90deg,rgba(200,208,216,0),#c8d0d8)}
+.sjump{display:flex;flex-wrap:wrap;gap:10px;margin-top:32px}
+.sjump a{color:#dfe6ec;text-decoration:none;font-size:14.5px;font-weight:500;padding:10px 16px;min-height:44px;display:inline-flex;align-items:center;border:1px solid #2a4566;border-radius:999px;transition:border-color .2s,color .2s}
+@media(hover:hover) and (pointer:fine){.sjump a:hover{border-color:var(--teal);color:#fff}}
+.srows .wrap{display:grid;gap:clamp(56px,8vw,112px)}
+.srow{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);align-items:center;scroll-margin-top:110px}
+.srow .stxt{background:var(--alt);border:1px solid var(--line);border-radius:14px;padding:clamp(28px,4vw,52px);margin-right:-64px;position:relative;z-index:1;align-self:center}
+.srow .simg{margin:0;border-radius:14px;overflow:hidden;aspect-ratio:7/5;background:var(--navy)}
+.srow .simg img{width:100%;height:100%;object-fit:cover}
+.srow.flip{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr)}
+.srow.flip .stxt{order:2;margin-right:0;margin-left:-64px}
+.srow h2{font-size:clamp(24px,2.4vw,32px);margin:18px 0 14px}
+.srow p{color:var(--soft);margin:0;font-size:17px}
+.sic{width:56px;height:56px;border-radius:12px;background:#fff;border:1px solid var(--line);display:grid;place-items:center;color:var(--teal)}
+.sic svg{width:30px;height:30px}
+.scta{background:var(--alt);text-align:left}
+.scta .btn{margin-top:12px}
+@media(max-width:960px){
+ .srow,.srow.flip{grid-template-columns:1fr}
+ .srow .stxt,.srow.flip .stxt{order:2;margin:-48px 16px 0;}
+ .srow .simg{order:1}
+}
+a.svc{display:block;text-decoration:none;color:inherit}
+.svall{margin-top:32px}
