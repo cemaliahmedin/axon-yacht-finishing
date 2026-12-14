@@ -85,6 +85,7 @@ tb.addEventListener('click',()=>{scrollTo({top:0,behavior:matchMedia('(prefers-r
 // Form delivery: Web3Forms (works on GitHub Pages and any hosting).
 // Paste the access key emailed by web3forms.com to info@axonyachtfinishing.com here:
 const FORM_KEY='';
+if($('f')){
 const sent=$('sent'),f=$('f'),btn=f.querySelector('button[type=submit]');
 const say=(t,ok)=>{sent.style.display='block';sent.className=ok?'ok':'bad';sent.textContent=t};
 f.addEventListener('submit',async e=>{
@@ -112,4 +113,5 @@ f.addEventListener('submit',async e=>{
   say('Sorry, the message could not be sent. Please try again or email info@axonyachtfinishing.com.',false);
  }finally{btn.disabled=false;btn.textContent=label}
 });
+}
 }

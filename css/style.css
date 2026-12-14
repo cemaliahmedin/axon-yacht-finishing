@@ -224,3 +224,13 @@ html.lock{overflow:hidden}
 .why.one svg{width:36px;height:36px}
 .why.one div{grid-template-columns:36px minmax(0,1fr)}
 @media(max-width:960px){.whyg{grid-template-columns:1fr}.whyg h2{position:static}}
+.cgrid.c2{grid-template-columns:minmax(0,5fr) minmax(0,6fr);align-items:start}
+.cgrid.c2 .lead{font-size:clamp(16.5px,1.25vw,18px)}
+.git{font-size:15px;font-weight:600;color:var(--tealink);margin:34px 0 0}
+.info.big{grid-template-columns:1fr;max-width:460px;gap:12px;margin-top:16px}
+.info.big a{background:#fff;border:1px solid var(--line);border-radius:12px;padding:16px 18px;min-height:64px;transition:border-color .2s}
+.info.big .ic{background:var(--alt);border:0}
+.info.big small{display:block;font-size:13px;font-weight:500;color:var(--soft);line-height:1.3}
+.info.big a>span:last-child{overflow-wrap:anywhere;line-height:1.4}
+@media(hover:hover) and (pointer:fine){.info.big a:hover{border-color:var(--teal)}}
+@media(max-width:960px){.cgrid.c2{grid-template-columns:1fr}}
