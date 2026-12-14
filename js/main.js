@@ -21,7 +21,7 @@ const svcs=[
 ];
 const svEl=$('svcs'),svNew=svEl.dataset.copy==='2';
 svEl.innerHTML=svcs.map(([i,t,d,d2])=>`<div class="svc"><div class="ic">${svg(i)}</div><h3>${t}</h3><p>${svNew&&d2?d2:d}</p></div>`).join('');
-$('fsvc').innerHTML=svcs.map(s=>`<a href="#services">${s[1]}</a>`).join('');
+if($('fsvc'))$('fsvc').innerHTML=svcs.map(s=>`<a href="#services">${s[1]}</a>`).join('');
 const tkEl=$('ticks');if(tkEl)tkEl.innerHTML=(tkEl.dataset.items?tkEl.dataset.items.split('|'):['Skilled teams','International project support','Primer to topcoat']).map(t=>`<span>${svg('tick',2.4)}${t}</span>`).join('');
 for(const li of document.querySelectorAll('.ck li'))li.insertAdjacentHTML('afterbegin',svg('tick',2.4));
 const steps=[
