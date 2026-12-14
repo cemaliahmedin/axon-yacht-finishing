@@ -12,14 +12,15 @@ const ic={
 const svg=(k,w=1.6)=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ic[k]}</svg>`;
 const $=id=>document.getElementById(id);
 const svcs=[
- ['spray','Yacht painting & finishing','Painting and finishing support for new-build, refit and maintenance projects.'],
- ['sand','Surface preparation & sanding','Preparation of surfaces and substrates to create a clean, consistent foundation for finishing.'],
- ['fair','Fairing & filling','Fairing and filling work to achieve smooth surfaces, accurate contours and refined profiles.'],
- ['layers','Primer & topcoat applications','Professional application of primer systems and topcoats in line with project specifications.'],
- ['room','Interior painting','Painting and finishing support for yacht interior spaces and components.'],
+ ['spray','Yacht painting & finishing','Painting and finishing support for new-build, refit and maintenance projects.','Professional yacht painting and finishing solutions for new-build, refit and maintenance projects, delivering exceptional surface quality, durability and a flawless final appearance.'],
+ ['sand','Surface preparation & sanding','Preparation of surfaces and substrates to create a clean, consistent foundation for finishing.','Precision surface preparation and advanced sanding techniques to achieve uniform surfaces, optimal substrate conditions and the perfect foundation for high-end coating systems.'],
+ ['fair','Fairing & filling','Fairing and filling work to achieve smooth surfaces, accurate contours and refined profiles.','Precision fairing and filling applications to achieve seamless surfaces, accurate contours and refined profiles, meeting the highest standards of yacht finishing.'],
+ ['layers','Primer & topcoat applications','Professional application of primer systems and topcoats in line with project specifications.','Expert application of high-performance primer and topcoat systems, delivering superior surface protection, lasting durability and exceptional finish quality.'],
+ ['room','Interior painting','Painting and finishing support for yacht interior spaces and components.','Specialist interior painting and finishing for yacht living spaces and components, combining meticulous preparation, refined application and a flawless appearance.'],
  ['wood','Wood finishing & polishing','Finishing and polishing of interior wood surfaces to achieve a refined appearance.']
 ];
-$('svcs').innerHTML=svcs.map(([i,t,d])=>`<div class="svc"><div class="ic">${svg(i)}</div><h3>${t}</h3><p>${d}</p></div>`).join('');
+const svEl=$('svcs'),svNew=svEl.dataset.copy==='2';
+svEl.innerHTML=svcs.map(([i,t,d,d2])=>`<div class="svc"><div class="ic">${svg(i)}</div><h3>${t}</h3><p>${svNew&&d2?d2:d}</p></div>`).join('');
 $('fsvc').innerHTML=svcs.map(s=>`<a href="#services">${s[1]}</a>`).join('');
 const tkEl=$('ticks');if(tkEl)tkEl.innerHTML=(tkEl.dataset.items?tkEl.dataset.items.split('|'):['Skilled teams','International project support','Primer to topcoat']).map(t=>`<span>${svg('tick',2.4)}${t}</span>`).join('');
 for(const li of document.querySelectorAll('.ck li'))li.insertAdjacentHTML('afterbegin',svg('tick',2.4));
