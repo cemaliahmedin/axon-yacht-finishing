@@ -200,3 +200,15 @@ html.lock{overflow:hidden}
 @media(hover:hover) and (pointer:fine){#top-btn:hover{background:var(--tealink)}}
 @media(prefers-reduced-motion:reduce){#top-btn,nav.open li{transition:none!important;animation:none!important}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.hero .txt>*,.wv{animation:none!important}nav,#menu i{transition:none!important}.svc,.btn{transition:none}}
+
+/* home "Who we are": longer copy (index.html only) */
+.about.xa{align-items:start}
+.about.xa .lead{font-size:clamp(16.5px,1.25vw,18px);max-width:64ch}
+.about.xa h2{max-width:16ch}
+.quote.xp{position:sticky;top:120px;margin-top:clamp(0px,4vw,64px)}
+.quote.xp h3{font-size:clamp(21px,1.9vw,25px);color:var(--navy);margin-bottom:18px}
+.quote.xp p{font-size:16px;line-height:1.7;font-weight:400;color:var(--soft);margin:0 0 14px}
+.quote.xp p.tag{font-size:15px;font-weight:600;color:var(--tealink);display:flex;align-items:center;gap:12px;margin:22px 0 22px}
+.quote.xp p.tag::before{content:"";width:48px;height:3px;flex:none;background:linear-gradient(90deg,rgba(142,152,163,0),#8e98a3);clip-path:polygon(0 45%,100% 0,100% 100%,0 55%)}
+.quote.xp p.note{font-size:13.5px;line-height:1.5;margin:0;padding-top:18px;border-top:1px solid var(--line)}
+@media(max-width:960px){.quote.xp{position:static;margin-top:0}}
