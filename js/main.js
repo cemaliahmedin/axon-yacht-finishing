@@ -123,3 +123,12 @@ f.addEventListener('submit',async e=>{
 let ticking=false;const run=()=>{ticking=false;const vh=innerHeight;for(const b of bands){const r=b.getBoundingClientRect();if(r.bottom<0||r.top>vh)continue;
 const p=(r.top+r.height/2-vh/2)/(vh/2+r.height/2);b.firstElementChild.style.transform=`translate3d(0,${(p*-16.5).toFixed(2)}%,0)`;}};
 const req=()=>{if(!ticking){ticking=true;requestAnimationFrame(run)}};addEventListener('scroll',req,{passive:true});addEventListener('resize',req);run();})();
+
+/* Home scrollspy: mark the nav link of the section in view (aria-current keeps its underline) */
+(()=>{const links=[...document.querySelectorAll('#nav a:not(.btn)')];const map=new Map();
+for(const a of links){const h=a.getAttribute('href');const id=h.startsWith('#')?h.slice(1):h==='services.html'?'services':null;const s=id&&document.getElementById(id);if(s&&!map.has(s))map.set(s,a);}
+if(!map.size||document.querySelector('#nav a[aria-current="page"]'))return;
+const secs=[...map.keys()];let cur=null;
+const run=()=>{const y=innerHeight*0.35;let hit=null;for(const s of secs){const r=s.getBoundingClientRect();if(r.top<=y&&r.bottom>y){hit=s;break}}
+const a=hit?map.get(hit):null;if(a===cur)return;if(cur)cur.removeAttribute('aria-current');if(a)a.setAttribute('aria-current','true');cur=a;};
+let t=false;addEventListener('scroll',()=>{if(!t){t=true;requestAnimationFrame(()=>{t=false;run()})}},{passive:true});addEventListener('resize',run);run();})();
