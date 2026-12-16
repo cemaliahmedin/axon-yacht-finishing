@@ -292,3 +292,11 @@ a.svc{display:block;text-decoration:none;color:inherit}
 .legal p{color:var(--soft);line-height:1.75;margin:0 0 1em}
 .legal a{color:var(--tealink)}
 .legal code{font-size:.9em;background:var(--alt);padding:1px 6px;border-radius:4px}
+/* Home service cards: uppercase titles, one-line text (2026-12-16) */
+#svcs .svc h3{text-transform:uppercase;letter-spacing:.06em;font-size:16px;line-height:1.35;margin-bottom:10px}
+#svcs .svc p{font-size:15px}
+/* Services page: uppercase service titles */
+.srow h2{text-transform:uppercase;letter-spacing:.04em;font-size:clamp(21px,2vw,27px);line-height:1.25}
+.srow .simg{aspect-ratio:6/5}
+.srow.noimg{grid-template-columns:1fr}
+.srow.noimg .stxt{margin:0;max-width:760px}
