@@ -297,3 +297,6 @@ a.svc{display:block;text-decoration:none;color:inherit}
 #svcs .svc p{font-size:15px}
 /* Services page: uppercase service titles */
 .srow h2{text-transform:uppercase;letter-spacing:.04em;font-size:clamp(21px,2vw,27px);line-height:1.25}
+.srow .simg{aspect-ratio:6/5}
+.srow.noimg{grid-template-columns:1fr}
+.srow.noimg .stxt{margin:0;max-width:760px}
