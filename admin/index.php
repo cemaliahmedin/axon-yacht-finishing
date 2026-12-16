@@ -334,9 +334,9 @@ function page(string $title, callable $body): void {
 <meta name="robots" content="noindex, nofollow">
 <title><?= h($title) ?> · AXON panel</title>
 <link rel="icon" href="../img/logo.png">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
+@font-face{font-family:"Montserrat";font-weight:300 700;font-display:swap;src:url(../fonts/montserrat-latin-ext.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+1E00-1E9F,U+20A0-20AB,U+20AD-20C4,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:"Montserrat";font-weight:300 700;font-display:swap;src:url(../fonts/montserrat-latin.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2212,U+FEFF,U+FFFD}
 :root{--navy:#0d1b2e;--teal:#139ea3;--tealink:#0a7479;--teal-d:#085e62;--alt:#f3f6f8;--soft:#4f5d6c;--line:#e1e6eb;--bad:#b42318}
 *{box-sizing:border-box;min-width:0}
 html{-webkit-tap-highlight-color:transparent}
