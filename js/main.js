@@ -117,3 +117,9 @@ f.addEventListener('submit',async e=>{
 });
 }
 }
+
+/* Parallax photo band: image moves slower than the page (transform only, rAF, off when reduced motion) */
+(()=>{const bands=[...document.querySelectorAll('.pband')];if(!bands.length||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+let ticking=false;const run=()=>{ticking=false;const vh=innerHeight;for(const b of bands){const r=b.getBoundingClientRect();if(r.bottom<0||r.top>vh)continue;
+const p=(r.top+r.height/2-vh/2)/(vh/2+r.height/2);b.firstElementChild.style.transform=`translate3d(0,${(p*-11.5).toFixed(2)}%,0)`;}};
+const req=()=>{if(!ticking){ticking=true;requestAnimationFrame(run)}};addEventListener('scroll',req,{passive:true});addEventListener('resize',req);run();})();
