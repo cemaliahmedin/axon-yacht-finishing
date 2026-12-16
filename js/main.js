@@ -13,12 +13,12 @@ const svg=(k,w=1.6)=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
 const $=id=>document.getElementById(id);
 document.querySelectorAll('[data-ic]').forEach(e=>e.innerHTML=svg(e.dataset.ic));
 const svcs=[
- ['spray','Yacht painting & finishing','Painting and finishing support for new-build, refit and maintenance projects.','Professional yacht painting and finishing solutions for new-build, refit and maintenance projects, delivering exceptional surface quality, durability and a flawless final appearance.'],
- ['sand','Surface preparation & sanding','Preparation of surfaces and substrates to create a clean, consistent foundation for finishing.','Precision surface preparation and advanced sanding techniques to achieve uniform surfaces, optimal substrate conditions and the perfect foundation for high-end coating systems.'],
- ['fair','Fairing & filling','Fairing and filling work to achieve smooth surfaces, accurate contours and refined profiles.','Precision fairing and filling applications to achieve seamless surfaces, accurate contours and refined profiles, meeting the highest standards of yacht finishing.'],
- ['layers','Primer & topcoat applications','Professional application of primer systems and topcoats in line with project specifications.','Expert application of high-performance primer and topcoat systems, delivering superior surface protection, lasting durability and exceptional finish quality.'],
- ['room','Interior painting','Painting and finishing support for yacht interior spaces and components.','Specialist interior painting and finishing for yacht living spaces and components, combining meticulous preparation, refined application and a flawless appearance.'],
- ['wood','Wood finishing & polishing','Finishing and polishing of interior wood surfaces to achieve a refined appearance.']
+ ['spray','Yacht painting & finishing','Painting and finishing support for new-build, refit and maintenance projects.','Flawless finishes for new-build and refit.'],
+ ['sand','Surface preparation & sanding','Preparation of surfaces and substrates to create a clean, consistent foundation for finishing.','The right foundation for every coating.'],
+ ['fair','Fairing & filling','Fairing and filling work to achieve smooth surfaces, accurate contours and refined profiles.','Seamless surfaces, accurate contours.'],
+ ['layers','Primer & topcoat applications','Professional application of primer systems and topcoats in line with project specifications.','High-performance coating systems.'],
+ ['room','Interior painting','Painting and finishing support for yacht interior spaces and components.','Refined finishes for living spaces.'],
+ ['wood','Wood finishing & polishing','Finishing and polishing of interior wood surfaces to achieve a refined appearance.','Interior wood, polished to perfection.']
 ];
 const svEl=$('svcs'),svNew=svEl&&svEl.dataset.copy==='2';
 const svIds=['painting','preparation','fairing','primer','interior','wood'],svLink=svEl&&svEl.dataset.links;
