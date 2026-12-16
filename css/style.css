@@ -300,3 +300,18 @@ a.svc{display:block;text-decoration:none;color:inherit}
 .srow .simg{aspect-ratio:6/5}
 .srow.noimg{grid-template-columns:1fr}
 .srow.noimg .stxt{margin:0;max-width:760px}
+/* Uppercase headings + buttons (preview on v2.html, 2026-12-16). To apply site-wide, add class="uc" to <body> on every page. */
+.uc h1,.uc h2,.uc h3,.uc h4,.uc .btn,.uc .kick{text-transform:uppercase}
+.uc h1{letter-spacing:.01em;font-size:clamp(30px,3.3vw,46px);line-height:1.1}
+.uc h2{letter-spacing:.02em;font-size:clamp(26px,3vw,38px);line-height:1.15}
+.uc h3{letter-spacing:.04em;font-size:17px}
+.uc h4{letter-spacing:.08em}
+.uc .btn{letter-spacing:.08em;font-size:14px}
+.uc .kick{letter-spacing:.14em;font-size:13px}
+.uc .opt h3{font-size:19px}
+.uc .quote.xp h3{font-size:clamp(18px,1.6vw,22px)}
+.uc .pbody h3{font-size:20px}
+.uc #svcs .svc h3{font-size:16px;letter-spacing:.06em}
+.uc .cc h2{font-size:1rem;letter-spacing:.02em;text-transform:none}
+.uc .strip b{text-transform:uppercase;letter-spacing:.03em;font-size:clamp(19px,1.8vw,25px)}
+.uc #steps b{text-transform:uppercase;letter-spacing:.06em;font-size:14.5px}
