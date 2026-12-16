@@ -34,7 +34,7 @@
   function footerLinks(){
     var f=document.querySelector(".fbot");if(!f||f.querySelector(".cc-links"))return;
     var d=document.createElement("span");d.className="cc-links";
-    d.innerHTML='<a href="privacy.html">Privacy Policy</a><button type="button">Cookie settings</button>';
+    d.innerHTML='<a href="legal.html">Legal Notice</a><a href="privacy.html">Privacy Policy</a><button type="button">Cookie settings</button>';
     d.querySelector("button").onclick=show;f.appendChild(d);
   }
   window.axonConsentOpen=show;
