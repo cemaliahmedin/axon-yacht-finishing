@@ -1,3 +1,6 @@
+/* Montserrat, self-hosted (no request to Google Fonts: GDPR) */
+@font-face{font-family:"Montserrat";font-style:normal;font-weight:300 700;font-display:swap;src:url(../fonts/montserrat-latin-ext.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:"Montserrat";font-style:normal;font-weight:300 700;font-display:swap;src:url(../fonts/montserrat-latin.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
 :root{color-scheme:light;
 --navy:#0d1b2e;--navy2:#132a45;--teal:#139ea3;--tealink:#0a7479;--teal-d:#085e62;--grey:#8e98a3;
 --bg:#ffffff;--alt:#f3f6f8;--ink:#0d1b2e;--soft:#4f5d6c;--line:#e1e6eb}
@@ -264,3 +267,28 @@ html.lock{overflow:hidden}
 }
 a.svc{display:block;text-decoration:none;color:inherit}
 .svall{margin-top:32px}
+
+/* Cookie / privacy consent banner (js/consent.js) */
+.cc{position:fixed;left:max(16px,2vw);bottom:max(16px,2vw);z-index:200;max-width:420px;width:calc(100% - 32px);background:var(--navy);color:#dfe6ee;border-radius:14px;padding:22px 22px 18px;box-shadow:0 18px 50px rgba(13,27,46,.35);border:1px solid #1d3250;font-size:.88rem;line-height:1.6;opacity:0;transform:translateY(16px);transition:opacity .35s ease,transform .35s ease}
+.cc.show{opacity:1;transform:none}
+.cc::before{content:"";display:block;width:44px;height:2px;border-radius:2px;background:linear-gradient(90deg,var(--teal),rgba(19,158,163,0));margin-bottom:14px}
+.cc h2{font-size:1rem;font-weight:600;color:#fff;margin:0 0 6px;letter-spacing:.02em}
+.cc p{margin:0 0 14px}
+.cc a{color:#7fd6d9;text-underline-offset:3px}
+.cc .cc-btns{display:flex;gap:10px;flex-wrap:wrap}
+.cc button{flex:1 1 120px;min-height:44px;border-radius:999px;font:600 .82rem/1 Montserrat,"Montserrat Fallback",sans-serif;letter-spacing:.06em;text-transform:uppercase;cursor:pointer;transition:background .2s,color .2s,border-color .2s}
+.cc .cc-yes{background:var(--teal);color:#fff;border:1px solid var(--teal)}
+.cc .cc-yes:hover{background:var(--tealink);border-color:var(--tealink)}
+.cc .cc-no{background:transparent;color:#fff;border:1px solid #3a5272}
+.cc .cc-no:hover{border-color:#8e98a3}
+.cc button:focus-visible,.cc a:focus-visible{outline:2px solid #7fd6d9;outline-offset:3px}
+.fbot .cc-links{display:flex;gap:18px;flex-wrap:wrap}
+.fbot .cc-links a,.fbot .cc-links button{color:inherit;background:none;border:0;padding:0;font:inherit;cursor:pointer;text-decoration:none;min-height:24px}
+.fbot .cc-links a:hover,.fbot .cc-links button:hover{color:#fff}
+@media (prefers-reduced-motion:reduce){.cc{transition:none}}
+.legal .wrap{max-width:820px}
+.legal h2{font-size:1.25rem;margin:2.2em 0 .6em}
+.legal h2:first-of-type{margin-top:0}
+.legal p{color:var(--soft);line-height:1.75;margin:0 0 1em}
+.legal a{color:var(--tealink)}
+.legal code{font-size:.9em;background:var(--alt);padding:1px 6px;border-radius:4px}

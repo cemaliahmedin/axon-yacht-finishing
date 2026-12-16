@@ -5,7 +5,8 @@
 ## Key facts
 
 - Business type: yacht finishing subcontractor (supply of individual specialists or complete, dedicated teams)
-- Based in: Greece
+- Based in: Alexandroupoli, Greece
+- Operated by: GREECE SEA I.K.E. (Greek private company), trading as AXON Yacht Finishing
 - Clients: shipyards, yacht builders and refit contractors
 - Project types: new-build, refit and maintenance
 - Yacht sizes: from smaller yachts to the largest superyachts
@@ -37,3 +38,5 @@ Every assignment is planned individually, with team composition, duration and mo
 
 - [Home](https://axonyachtfinishing.com/): company overview, how AXON works, mobilisation and contact
 - [Services](https://axonyachtfinishing.com/services.html): the six yacht finishing services in detail
+- [Legal notice](https://axonyachtfinishing.com/legal.html): operator, registered address and tax details
+- [Privacy policy](https://axonyachtfinishing.com/privacy.html): how the website handles personal data (GDPR)
