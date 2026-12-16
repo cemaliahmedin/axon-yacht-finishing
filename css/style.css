@@ -300,7 +300,7 @@ a.svc{display:block;text-decoration:none;color:inherit}
 .srow .simg{aspect-ratio:6/5}
 .srow.noimg{grid-template-columns:1fr}
 .srow.noimg .stxt{margin:0;max-width:760px}
-/* Uppercase headings + buttons (preview on v2.html, 2026-12-16). To apply site-wide, add class="uc" to <body> on every page. */
+/* Uppercase headings + buttons (2026-12-16, on every page via <body class="uc">) */
 .uc h1,.uc h2,.uc h3,.uc h4,.uc .btn,.uc .kick{text-transform:uppercase}
 .uc h1{letter-spacing:.01em;font-size:clamp(30px,3.3vw,46px);line-height:1.1}
 .uc h2{letter-spacing:.02em;font-size:clamp(26px,3vw,38px);line-height:1.15}
@@ -318,3 +318,6 @@ a.svc{display:block;text-decoration:none;color:inherit}
 .uc header .cta{white-space:nowrap;letter-spacing:.06em;font-size:13px;padding:0 22px}nav a{white-space:nowrap}
 .uc .hero .big{text-transform:uppercase;letter-spacing:.03em;font-size:clamp(28px,3.2vw,46px)}
 .quote.xp p.tag:last-child{margin-bottom:0}
+.uc .srow h2{font-size:clamp(21px,2vw,27px);letter-spacing:.04em;line-height:1.25}
+.uc .legal h2{font-size:1.2rem;letter-spacing:.04em}
+.uc .phero h1{font-size:clamp(30px,3.8vw,52px)}
