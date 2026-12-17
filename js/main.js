@@ -17,8 +17,8 @@ const svcs=[
  ['sand','Surface preparation & sanding','Preparation of surfaces and substrates to create a clean, consistent foundation for finishing.','The right foundation for every coating.'],
  ['fair','Fairing & filling','Fairing and filling work to achieve smooth surfaces, accurate contours and refined profiles.','Seamless surfaces, accurate contours.'],
  ['layers','Primer & topcoat applications','Professional application of primer systems and topcoats in line with project specifications.','High-performance coating systems.'],
- ['room','Interior painting','Painting and finishing support for yacht interior spaces and components.','Refined finishes for living spaces.'],
- ['wood','Wood finishing & polishing','Finishing and polishing of interior wood surfaces to achieve a refined appearance.','Interior wood, polished to perfection.']
+ ['room','Interior painting','Professional interior painting solutions for a wide range of surfaces and environments, combining thorough surface preparation, precise application and high-quality finishes.','Refined finishes for living spaces.'],
+ ['wood','Wood finishing & polishing','Professional wood finishing and polishing, enhancing natural textures and restoring surfaces through careful preparation, refined treatment and a smooth, durable finish.','Interior wood, polished to perfection.']
 ];
 const svEl=$('svcs'),svNew=svEl&&svEl.dataset.copy==='2';
 const svIds=['painting','preparation','fairing','primer','interior','wood'],svLink=svEl&&svEl.dataset.links;
